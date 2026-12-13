@@ -1,0 +1,743 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liberta · A Grande Aposta: o placar de 2025 e 2026</title>
+<meta name="description" content="Todos os ativos e carteiras das edições 2025 e 2026 de A Grande Aposta, com o desempenho de cada um contra CDI, Ibovespa e S&P 500.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Inter:wght@300;400;500;700;800&display=swap">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-annotation@3.0.1/dist/chartjs-plugin-annotation.min.js"></script>
+<style>
+  /* Identidade A Grande Aposta: preto, verde #38D860, setas ⇄, Barlow Condensed nos títulos */
+  :root { --bg:#000; --card:#0b0e0c; --card2:#111613; --fg:#fff; --suave:#a3aaa6; --borda:#1f2a24; --verde:#38d860; --verde2:#1f9e45; --verm:#ff5a5a; --amar:#ffd23f; color-scheme:dark; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family:"Inter",Arial,sans-serif; line-height:1.45; font-size:15px; }
+  a { color:var(--verde); }
+  button, input, select { font:inherit; color:inherit; }
+  .setas { background-color:#000; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='130' viewBox='0 0 120 130'%3E%3Cg fill='%23ffffff' fill-opacity='0.045'%3E%3Cpath d='M8 22h62v-14l28 24-28 24v-14H8z'/%3E%3Cpath d='M112 92H50v-14L22 102l28 24v-14h62z'/%3E%3C/g%3E%3C/svg%3E"); }
+  .brilho { position:relative; overflow:hidden; }
+  .brilho::before { content:""; position:absolute; width:420px; height:420px; left:-210px; top:-210px; background:radial-gradient(circle, rgba(56,216,96,.75) 0%, rgba(31,158,69,.25) 35%, rgba(0,0,0,0) 70%); pointer-events:none; }
+  .brilho::after { content:""; position:absolute; width:420px; height:420px; right:-220px; bottom:-220px; background:radial-gradient(circle, rgba(56,216,96,.55) 0%, rgba(31,158,69,.2) 35%, rgba(0,0,0,0) 70%); pointer-events:none; }
+  .tit { font-family:"Barlow Condensed","Arial Narrow",sans-serif; font-weight:700; letter-spacing:.01em; line-height:.95; text-transform:uppercase; }
+  .wrap { width:min(1280px,100%); margin:0 auto; padding:0 20px; position:relative; z-index:1; }
+
+  /* topo */
+  header.hero { padding:28px 0 34px; }
+  .barra { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
+  .marca { display:flex; align-items:center; gap:10px; color:var(--suave); font-size:.85rem; }
+  .marca b { color:#fff; font-weight:800; letter-spacing:-.02em; font-size:1.05rem; }
+  nav.menu { display:flex; gap:4px 16px; flex-wrap:wrap; font-size:.85rem; }
+  nav.menu a { color:var(--suave); text-decoration:none; }
+  nav.menu a:hover { color:var(--verde); }
+  .logo { margin:38px 0 6px; display:flex; flex-direction:column; align-items:flex-start; }
+  .logo .l1 { font-size:clamp(2.6rem,7vw,5rem); display:flex; align-items:center; gap:.25em; }
+  .logo .l2 { font-size:clamp(5rem,15vw,11rem); color:var(--verde); margin-top:-.04em; }
+  .logo svg { height:.62em; width:auto; }
+  .sub { color:var(--suave); font-size:1.05rem; max-width:720px; }
+  .sub b { color:#fff; }
+
+  /* controles fixos */
+  .controles { position:sticky; top:0; z-index:20; background:rgba(0,0,0,.92); backdrop-filter:blur(6px); border-bottom:1px solid var(--borda); }
+  .controles .wrap { display:flex; flex-wrap:wrap; gap:10px 22px; align-items:center; padding-top:10px; padding-bottom:10px; }
+  .grupo { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+  .grupo > span.rot { color:var(--suave); font-size:.75rem; text-transform:uppercase; letter-spacing:.08em; margin-right:2px; }
+  .seg { display:inline-flex; border:1px solid #33433b; border-radius:999px; overflow:hidden; }
+  .seg button { background:transparent; border:0; padding:5px 12px; cursor:pointer; font-size:.84rem; }
+  .seg button + button { border-left:1px solid #33433b; }
+  .seg button[aria-pressed="true"] { background:var(--verde); color:#000; font-weight:700; }
+  .ed button { font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:1.25rem; padding:2px 16px; letter-spacing:.03em; }
+  input[type=date] { background:#0e1310; border:1px solid #33433b; border-radius:8px; padding:4px 8px; font-size:.84rem; }
+  .btn { background:transparent; border:1px solid #33433b; border-radius:999px; padding:5px 12px; cursor:pointer; font-size:.82rem; }
+  .btn:hover { border-color:var(--verde); color:var(--verde); }
+  .btn.cheio { background:var(--verde); border-color:var(--verde); color:#000; font-weight:700; }
+  .btn.cheio:hover { color:#000; filter:brightness(1.08); }
+
+  section { padding:54px 0; border-top:1px solid var(--borda); }
+  section h2 { font-size:clamp(2rem,4.2vw,3.2rem); margin:0 0 6px; }
+  section h2 em { color:var(--verde); font-style:normal; }
+  .lead { color:var(--suave); max-width:820px; margin:0 0 22px; }
+  .card { background:var(--card); border:1px solid var(--borda); border-radius:16px; padding:18px; }
+
+  /* placar */
+  .kpis { display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin-bottom:18px; }
+  .kpi { background:var(--card); border:1px solid var(--borda); border-radius:14px; padding:14px 16px; }
+  .kpi .r { color:var(--suave); font-size:.74rem; text-transform:uppercase; letter-spacing:.08em; }
+  .kpi .v { font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:2.3rem; line-height:1.05; font-variant-numeric:tabular-nums; }
+  .kpi .e { color:var(--suave); font-size:.8rem; }
+  .pos { color:var(--verde); } .neg { color:var(--verm); }
+
+  /* comparador */
+  .comp { display:grid; grid-template-columns:330px 1fr; gap:16px; align-items:start; }
+  @media (max-width:980px){ .comp { grid-template-columns:1fr; } }
+  .painel { background:var(--card); border:1px solid var(--borda); border-radius:16px; padding:14px; display:flex; flex-direction:column; gap:10px; max-height:820px; }
+  .abas { display:flex; gap:4px; }
+  .abas button { flex:1; background:transparent; border:1px solid #33433b; border-radius:10px; padding:6px 4px; cursor:pointer; font-size:.82rem; }
+  .abas button[aria-pressed="true"] { border-color:var(--verde); color:var(--verde); font-weight:700; }
+  .busca { width:100%; background:#0e1310; border:1px solid #33433b; border-radius:10px; padding:7px 10px; }
+  .opcoes { overflow:auto; flex:1; min-height:160px; display:flex; flex-direction:column; gap:2px; padding-right:4px; }
+  .opcoes .gr { color:var(--verde); font-size:.72rem; text-transform:uppercase; letter-spacing:.1em; margin:8px 0 2px; font-weight:700; }
+  .op { display:flex; gap:8px; align-items:center; padding:4px 6px; border-radius:8px; cursor:pointer; font-size:.86rem; }
+  .op:hover { background:#141a16; }
+  .op input { accent-color:var(--verde); }
+  .op .n { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .op .n small { color:var(--suave); margin-left:6px; }
+  .op .rr { font-variant-numeric:tabular-nums; font-size:.8rem; }
+  .atalhos { display:flex; flex-wrap:wrap; gap:6px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px; }
+  .chip { display:inline-flex; align-items:center; gap:6px; background:#121815; border:1px solid #2a3831; border-radius:999px; padding:3px 6px 3px 10px; font-size:.8rem; }
+  .chip i { width:10px; height:10px; border-radius:50%; display:inline-block; }
+  .chip button { background:transparent; border:0; cursor:pointer; color:var(--suave); padding:0 4px; font-size:.95rem; line-height:1; }
+  .chip button:hover { color:var(--verm); }
+  .grafico { position:relative; height:520px; }
+  @media (max-width:700px){ .grafico { height:380px; } }
+  .barra-graf { display:flex; justify-content:space-between; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:8px; }
+  .legenda-tab { width:100%; border-collapse:collapse; margin-top:12px; font-size:.86rem; }
+  .legenda-tab th, .legenda-tab td { padding:6px 8px; border-bottom:1px solid var(--borda); text-align:right; white-space:nowrap; }
+  .legenda-tab th:first-child, .legenda-tab td:first-child { text-align:left; }
+  .legenda-tab th { color:var(--suave); font-weight:500; font-size:.74rem; text-transform:uppercase; letter-spacing:.06em; }
+
+  /* carteiras */
+  .carteiras { display:grid; grid-template-columns:repeat(auto-fill,minmax(380px,1fr)); gap:14px; }
+  @media (max-width:440px){ .carteiras { grid-template-columns:1fr; } }
+  .cart h3 { margin:0; font-size:1.9rem; }
+  .cart .slide { color:var(--suave); font-size:.8rem; margin:2px 0 10px; }
+  .cart .topo { display:flex; justify-content:space-between; gap:10px; align-items:flex-start; }
+  .cart .ret { font-family:"Barlow Condensed",sans-serif; font-weight:700; font-size:2.6rem; line-height:1; font-variant-numeric:tabular-nums; text-align:right; }
+  .cart .vs { display:flex; gap:6px; flex-wrap:wrap; margin:8px 0 10px; }
+  .tag { font-size:.75rem; border:1px solid #2a3831; border-radius:999px; padding:2px 8px; color:var(--suave); white-space:nowrap; }
+  .tag b { color:#fff; font-weight:600; }
+  .comp-tab { width:100%; border-collapse:collapse; font-size:.83rem; }
+  .comp-tab td, .comp-tab th { padding:4px 4px; border-bottom:1px solid #18211c; text-align:right; white-space:nowrap; }
+  .comp-tab td:first-child, .comp-tab th:first-child { text-align:left; white-space:normal; }
+  .comp-tab td:nth-child(2) { white-space:normal; max-width:140px; }
+  .cart { min-width:0; overflow-x:auto; }
+  .comp-tab th { color:var(--suave); font-weight:500; font-size:.7rem; text-transform:uppercase; letter-spacing:.05em; }
+  .barrinha { display:inline-block; height:8px; border-radius:4px; vertical-align:middle; }
+  .nota { color:var(--suave); font-size:.78rem; margin-top:10px; }
+  .cart .acoes { display:flex; gap:6px; margin-top:12px; flex-wrap:wrap; }
+
+  /* ativos */
+  .filtros { display:flex; flex-wrap:wrap; gap:10px 18px; margin-bottom:12px; align-items:center; }
+  .tabela-wrap { overflow:auto; max-height:720px; border:1px solid var(--borda); border-radius:14px; }
+  table.ativos { width:100%; border-collapse:collapse; font-size:.86rem; }
+  table.ativos th { position:sticky; top:0; background:#0d120f; color:var(--suave); font-weight:500; font-size:.72rem; text-transform:uppercase; letter-spacing:.06em; cursor:pointer; user-select:none; z-index:1; }
+  table.ativos th, table.ativos td { padding:7px 10px; border-bottom:1px solid #161e19; text-align:right; white-space:nowrap; }
+  table.ativos td.l, table.ativos th.l { text-align:left; }
+  table.ativos tr:hover td { background:#0f1511; }
+  table.ativos td .tk { font-weight:700; }
+  table.ativos td small { color:var(--suave); }
+  .ranking { position:relative; margin-top:18px; }
+
+  /* calls */
+  .calls { display:grid; grid-template-columns:1fr; gap:16px; }
+  .lista-calls { display:grid; gap:8px; }
+  .call { display:grid; grid-template-columns:150px 1fr; gap:12px; padding:10px 12px; background:var(--card2); border:1px solid var(--borda); border-radius:12px; font-size:.88rem; }
+  .call .q { font-weight:700; color:var(--verde); font-family:"Barlow Condensed",sans-serif; font-size:1.2rem; line-height:1.1; }
+  .call .res { color:var(--suave); margin-top:4px; }
+  .call .res b { color:#fff; }
+  @media (max-width:640px){ .call { grid-template-columns:1fr; } }
+
+  .teses { display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:12px; }
+  .tese { background:var(--card); border-left:3px solid var(--verde); border-radius:10px; padding:14px 16px; }
+  .tese blockquote { margin:0; font-size:.95rem; }
+  .tese .m { margin-top:8px; color:var(--suave); font-size:.82rem; }
+
+  /* montar */
+  .montar { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:900px){ .montar { grid-template-columns:1fr; } }
+  .linha-m { display:grid; grid-template-columns:1fr 90px 30px; gap:6px; margin-bottom:6px; }
+  .linha-m select, .linha-m input, select.sel { background:#0e1310; border:1px solid #33433b; border-radius:8px; padding:5px 8px; }
+
+  footer { padding:40px 0 60px; color:var(--suave); font-size:.84rem; border-top:1px solid var(--borda); }
+  footer h3 { color:#fff; font-size:1.6rem; margin:0 0 10px; }
+  footer li { margin-bottom:4px; }
+  .carregando { padding:80px 0; text-align:center; color:var(--suave); }
+  .pequeno { font-size:.78rem; color:var(--suave); }
+  .vazio { color:var(--suave); padding:30px; text-align:center; }
+</style>
+</head>
+<body>
+<header class="hero setas brilho">
+  <div class="wrap">
+    <div class="barra">
+      <div class="marca"><b>liberta</b> · central de resultados</div>
+      <nav class="menu">
+        <a href="#placar">Placar</a><a href="#comparador">Comparador</a><a href="#carteiras">Carteiras</a><a href="#ativos">Ativos</a><a href="#datas">Datas e níveis</a><a href="#teses">Teses</a><a href="#montar">Monte a sua</a><a href="#fontes">Fontes</a>
+      </nav>
+    </div>
+    <div class="logo">
+      <div class="tit l1">A Grande
+        <svg viewBox="0 0 120 100" aria-hidden="true"><path fill="#38d860" d="M8 16h66V2l38 28-38 28V44H8z"/><path fill="#fff" d="M112 64H48V50L10 76l38 26V88h64z" transform="translate(0,-4)"/></svg>
+      </div>
+      <div class="tit l2">Aposta</div>
+    </div>
+    <p class="sub">Tudo o que o Stormer apresentou nas edições <b>2025</b> e <b>2026</b>: <b id="h-ativos">—</b> ativos, <b id="h-carts">—</b> carteiras e as datas e níveis projetados, com o desempenho de cada um contra <b>CDI</b>, <b>Ibovespa</b> e <b>S&amp;P 500</b>. Dados até <b id="h-fim">—</b>.</p>
+  </div>
+</header>
+
+<div class="controles">
+  <div class="wrap">
+    <div class="grupo"><span class="rot">Edição</span><div class="seg ed" id="c-ed"><button data-v="2025">2025</button><button data-v="2026">2026</button></div></div>
+    <div class="grupo"><span class="rot">Período</span><input type="date" id="c-ini"> <span class="pequeno">a</span> <input type="date" id="c-fim"> <button class="btn" id="c-reset" title="Volta ao período padrão da edição">padrão</button></div>
+    <div class="grupo"><span class="rot">Moeda</span><div class="seg" id="c-cur"><button data-v="orig">Original</button><button data-v="BRL">Tudo em R$</button><button data-v="USD">Tudo em US$</button></div></div>
+    <div class="grupo"><span class="rot">Retorno</span><div class="seg" id="c-modo"><button data-v="t">Com proventos</button><button data-v="p">Só preço</button></div></div>
+  </div>
+</div>
+
+<main id="app"><div class="carregando">Carregando os dados…</div></main>
+
+<footer id="fontes">
+  <div class="wrap">
+    <h3 class="tit">Notas e fontes</h3>
+    <ul>
+      <li><b>Período padrão.</b> 2025: de 20/01/2025 a 31/12/2025. 2026: de 20/01/2026 até o último pregão disponível. A base é o fechamento do dia de início ou, se não houve pregão (20/01/2025 foi feriado nos EUA), o último fechamento antes dele. Dá para mudar início e fim no topo.</li>
+      <li><b>Retorno.</b> "Com proventos" usa o fechamento ajustado por dividendos e desdobramentos (retorno total); "só preço" usa o fechamento ajustado só por desdobramentos. Ibovespa já é índice de retorno total; no S&amp;P 500, "com proventos" usa o S&amp;P 500 Total Return.</li>
+      <li><b>Carteiras.</b> Compra no início e segura até o fim, sem rebalancear, com os pesos do slide. Quando o slide dá peso a um setor com várias empresas, o peso é dividido igualmente entre elas. Quando os pesos não somam 100%, a conta redistribui na proporção; a opção em cada carteira deixa a sobra no CDI (carteiras em R$) ou em T-bills via BOXX (carteiras em US$). Cada caso está anotado no cartão da carteira.</li>
+      <li><b>Moeda.</b> "Original": ações e ETFs brasileiros em reais; americanos e criptos em dólares. "Tudo em R$" converte os ativos em dólar pela cotação do dia (Yahoo, BRL=X); "Tudo em US$" faz o contrário. CDI e Ibovespa também são convertidos.</li>
+      <li><b>Comparação com índice</b> na tabela de ativos: ativos do Brasil contra o Ibovespa, dos EUA contra o S&amp;P 500 e criptos contra o bitcoin, na mesma moeda e modo.</li>
+      <li><b>Casos especiais.</b> EMBR3 (slide de 2025) virou EMBJ3; é a mesma ação. "Divd11" é o DIVD11 (It Now IDIV); "Wrdl11" é o WRLD11; "Hold11" é o HODL11. A Clearwater (CWAN) fechou o capital em junho de 2026; os preços de 2025 vêm da Stock Analysis. O QLBR11 só aparece no Yahoo a partir de 22/06/2026; antes disso, os fechamentos vêm do arquivo COTAHIST da B3 (os dois batem nos dias em comum). Alguns ETFs brasileiros da Investo (HODL11, LFTB11, GLDX11, NTNS11) e a OBTC3 só têm preços a partir de 2025 ou dezembro de 2025, o que não afeta a edição 2026.</li>
+      <li><b>Fontes.</b> Yahoo Finance (ações, ETFs, criptos, índices e dólar), Banco Central do Brasil (CDI, série SGS 12), B3 (COTAHIST) e Stock Analysis (CWAN). Proventos de ações brasileiras como registrados no Yahoo. Os slides citados são as apresentações A Grande Aposta 2025 (22 páginas) e 2026 (30 páginas).</li>
+      <li><b>Downloads.</b> <a href="dados/ativos.csv">ativos.csv</a> (retorno de cada ativo por edição), <a href="dados/carteiras.csv">carteiras.csv</a> (composição, como no slide e como calculada), <a href="dados/precos-diarios.csv">precos-diarios.csv</a> (preços ajustados de todos os ativos e índices, dia a dia) e <a href="dados/dados.json">dados.json</a> (tudo o que a página usa). O botão "CSV" do comparador baixa exatamente o que está no gráfico.</li>
+    </ul>
+    <p>Material de consulta interna para a próxima campanha. Rentabilidade passada não garante rentabilidade futura.</p>
+  </div>
+</footer>
+
+<script>
+"use strict";
+const $ = (s, el = document) => el.querySelector(s);
+const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+const fmtPct = (x, casas = 1) => x == null || !isFinite(x) ? "—" : (x > 0 ? "+" : "") + (x * 100).toLocaleString("pt-BR", { minimumFractionDigits: casas, maximumFractionDigits: casas }) + "%";
+const fmtPP = x => x == null || !isFinite(x) ? "—" : (x > 0 ? "+" : "") + (x * 100).toLocaleString("pt-BR", { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + " p.p.";
+const fmtNum = (x, c = 0) => x == null ? "—" : x.toLocaleString("pt-BR", { minimumFractionDigits: c, maximumFractionDigits: c });
+const br = iso => iso ? iso.slice(8, 10) + "/" + iso.slice(5, 7) + "/" + iso.slice(0, 4) : "—";
+const brc = iso => iso.slice(8, 10) + "/" + iso.slice(5, 7) + "/" + iso.slice(2, 4);
+const cls = x => x == null ? "" : x >= 0 ? "pos" : "neg";
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+const PALETA = ["#38d860", "#4cc9f0", "#ff9f1c", "#f15bb5", "#b5179e", "#9b5de5", "#00f5d4", "#fee440", "#ff6b6b", "#7bdff2", "#c0fdfb", "#e9c46a", "#f4a261", "#90be6d", "#43aa8b", "#577590", "#f94144", "#c77dff", "#adb5bd", "#fb8500"];
+const COR_FIXA = { "i:CDI": "#e6e6e6", "i:IBOV": "#ffd23f", "i:SPX": "#4f8cff", "i:NDX": "#b388ff", "i:USDBRL": "#2ec4b6" };
+const COR_MERC = { Brasil: "#38d860", EUA: "#4f8cff", Cripto: "#ff9f1c" };
+
+let D, IDX = {}, AT = {}, IN = {}, CA = {};
+const S = { ed: 2026, ini: null, fim: null, cur: "orig", modo: "t", sel: [], aba: "c", todos: false, resto: {}, custom: [], vis: "pct", calls: true, filtro: { merc: "todos", classe: "todas", cart: "todas" }, ord: { col: "ret", dir: -1 }, busca: "" };
+const cores = {};
+let corN = 0;
+function corDe(id) { if (COR_FIXA[id]) return COR_FIXA[id]; if (!cores[id]) cores[id] = PALETA[corN++ % PALETA.length]; return cores[id]; }
+
+// ------------------------------------------------------------------ dados
+function idxAte(iso) { // último índice com data <= iso
+  let lo = 0, hi = D.datas.length - 1, r = 0;
+  if (iso < D.datas[0]) return 0;
+  while (lo <= hi) { const m = (lo + hi) >> 1; if (D.datas[m] <= iso) { r = m; lo = m + 1; } else hi = m - 1; }
+  return r;
+}
+function moedaDe(k) { return AT[k] ? AT[k].moeda : IN[k] ? IN[k].moeda : "BRL"; }
+function bruto(k, i, alvo) { // valor da série k na data i, na moeda alvo
+  const s = D.series[k]; if (!s) return null;
+  let v = s[S.modo][i]; if (v == null) return null;
+  const m = moedaDe(k);
+  if (k === "USDBRL") return alvo === "USD" ? null : v;
+  const fx = D.series.USDBRL.p[i];
+  if (alvo === "BRL" && m === "USD") v *= fx;
+  if (alvo === "USD" && m === "BRL") v /= fx;
+  return v;
+}
+function alvoDe(moedaNat) { return S.cur === "orig" ? moedaNat : S.cur; }
+function janela() { const i0 = idxAte(S.ini), i1 = idxAte(S.fim); return [i0, Math.max(i0, i1)]; }
+
+// série normalizada (1 = início) de um ativo ou índice
+function serieSimples(k, alvo) {
+  const [i0, i1] = janela(); const b = bruto(k, i0, alvo); const out = [];
+  for (let i = i0; i <= i1; i++) { const v = bruto(k, i, alvo); out.push(b == null || v == null ? null : v / b); }
+  return out;
+}
+function pesosCarteira(c) {
+  const soma = c.itens.reduce((a, x) => a + x.peso, 0);
+  const itens = c.itens.map(x => ({ ativo: x.ativo, peso: x.peso / 100, origem: x.origem }));
+  if (Math.abs(soma - 100) < 1e-6) return { itens, soma };
+  if (S.resto[c.id] === "caixa") { itens.push({ ativo: c.moeda === "BRL" ? "CDI" : "BOXX", peso: (100 - soma) / 100, origem: "sobra" }); return { itens, soma, caixa: true }; }
+  itens.forEach(x => x.peso = x.peso * 100 / soma);
+  return { itens, soma };
+}
+function serieCarteira(itens, alvo) {
+  const [i0, i1] = janela(); const n = i1 - i0 + 1; const tot = new Array(n).fill(0); let falta = [];
+  const partes = itens.map(x => ({ ...x, s: serieSimples(x.ativo, alvo) }));
+  partes.forEach(p => { if (p.s[0] == null) falta.push(p.ativo); });
+  const validos = partes.filter(p => p.s[0] != null); const pv = validos.reduce((a, p) => a + p.peso, 0);
+  const ult = validos.map(() => 1);
+  for (let j = 0; j < n; j++) { let v = 0; validos.forEach((p, q) => { if (p.s[j] != null) ult[q] = p.s[j]; v += p.peso / pv * ult[q]; }); tot[j] = v; }
+  return { s: tot, partes, falta };
+}
+function info(id) { // nome, cor, série normalizada, moeda
+  const [t, k] = [id.slice(0, 1), id.slice(2)];
+  if (t === "a") { const a = AT[k]; const alvo = alvoDe(a.moeda); return { id, nome: k, longo: a.nome, alvo, s: serieSimples(k, alvo), tipo: "Ativo" }; }
+  if (t === "i") { const x = IN[k]; const alvo = alvoDe(x.moeda); return { id, nome: x.nome, longo: x.nome, alvo, s: serieSimples(k, alvo), tipo: "Índice" }; }
+  if (t === "c") { const c = CA[k]; const alvo = alvoDe(c.moeda); const r = serieCarteira(pesosCarteira(c).itens, alvo); return { id, nome: `${c.nome} ${c.edicao}`, longo: c.slide, alvo, s: r.s, tipo: "Carteira", falta: r.falta }; }
+  if (t === "u") { const c = S.custom.find(x => x.id === k); if (!c) return null; const ms = new Set(c.itens.map(x => moedaDe(x.ativo))); const nat = ms.size === 1 ? [...ms][0] : "BRL"; const alvo = alvoDe(nat); const r = serieCarteira(c.itens.map(x => ({ ativo: x.ativo, peso: x.peso / 100 })), alvo); return { id, nome: c.nome, longo: "Carteira montada aqui", alvo, s: r.s, tipo: "Minha carteira", falta: r.falta }; }
+}
+function stats(s) {
+  const [i0] = janela(); let mx = -Infinity, mn = Infinity, imx = 0, imn = 0, pico = 1, dd = 0;
+  s.forEach((v, j) => { if (v == null) return; if (v > mx) { mx = v; imx = j; } if (v < mn) { mn = v; imn = j; } pico = Math.max(pico, v); dd = Math.min(dd, v / pico - 1); });
+  const ult = [...s].reverse().find(v => v != null);
+  return { ret: ult == null ? null : ult - 1, max: mx - 1, dmax: D.datas[i0 + imx], min: mn - 1, dmin: D.datas[i0 + imn], dd };
+}
+
+// ------------------------------------------------------------------ montagem da página
+function montar() {
+  $("#app").innerHTML = `
+  <section id="placar" class="setas"><div class="wrap">
+    <h2 class="tit">O placar de <em id="p-ano"></em></h2>
+    <p class="lead" id="p-lead"></p>
+    <div class="kpis" id="p-kpis"></div>
+    <div class="card"><div class="barra-graf"><b>Carteiras contra os índices</b><span class="pequeno">Clique numa barra para levar ao comparador</span></div><div style="position:relative;height:420px"><canvas id="g-placar"></canvas></div></div>
+  </div></section>
+
+  <section id="comparador"><div class="wrap">
+    <h2 class="tit">Compare <em>tudo</em> num gráfico</h2>
+    <p class="lead">Marque carteiras, ativos e índices das duas edições. O período, a moeda e o tipo de retorno do topo valem para tudo. Os botões de baixo do gráfico salvam a imagem (para cards) e os números.</p>
+    <div class="comp">
+      <div class="painel">
+        <div class="abas" id="abas"><button data-v="c">Carteiras</button><button data-v="a">Ativos</button><button data-v="i">Índices</button></div>
+        <input class="busca" id="busca" placeholder="Buscar (ex.: PLTR, ouro, nuclear)">
+        <label class="pequeno" id="l-todos"><input type="checkbox" id="todos"> mostrar também os ativos da outra edição</label>
+        <div class="opcoes" id="opcoes"></div>
+        <div class="atalhos">
+          <button class="btn" data-at="padrao">Carteiras + índices</button>
+          <button class="btn" data-at="top">5 maiores altas</button>
+          <button class="btn" data-at="pior">5 maiores quedas</button>
+          <button class="btn" data-at="limpar">Limpar</button>
+        </div>
+      </div>
+      <div class="card">
+        <div class="chips" id="chips"></div>
+        <div class="barra-graf">
+          <div class="seg" id="c-vis"><button data-v="pct">Variação %</button><button data-v="b100">Base 100</button><button data-v="r1k">R$ 1.000 aplicados</button></div>
+          <div class="grupo"><button class="btn" id="png">Baixar imagem</button><button class="btn" id="csv">CSV</button><button class="btn" id="link">Copiar link</button></div>
+        </div>
+        <div class="grafico"><canvas id="g-comp"></canvas></div>
+        <table class="legenda-tab" id="leg"></table>
+      </div>
+    </div>
+  </div></section>
+
+  <section id="carteiras" class="setas"><div class="wrap">
+    <h2 class="tit">As carteiras de <em class="ano"></em></h2>
+    <p class="lead">Cada carteira com a composição do slide, o peso usado na conta, o retorno de cada ativo e quanto ele somou ao resultado (contribuição = peso × retorno, sem rebalancear).</p>
+    <div class="carteiras" id="l-carts"></div>
+  </div></section>
+
+  <section id="ativos"><div class="wrap">
+    <h2 class="tit">Todos os ativos de <em class="ano"></em></h2>
+    <p class="lead">A lista completa, ativo por ativo. Filtre, ordene por qualquer coluna e marque a caixinha para mandar o ativo ao comparador. "Pico" e "Vale" são o melhor e o pior momento do período, medidos desde o início.</p>
+    <div class="filtros">
+      <div class="grupo"><span class="rot">Mercado</span><div class="seg" id="f-merc"><button data-v="todos">Todos</button><button data-v="Brasil">Brasil</button><button data-v="EUA">EUA</button><button data-v="Cripto">Cripto</button></div></div>
+      <div class="grupo"><span class="rot">Classe</span><select class="sel" id="f-classe"></select></div>
+      <div class="grupo"><span class="rot">Carteira</span><select class="sel" id="f-cart"></select></div>
+      <div class="grupo"><button class="btn" id="f-graf">Mandar os filtrados ao gráfico</button></div>
+    </div>
+    <div class="tabela-wrap"><table class="ativos" id="t-ativos"></table></div>
+    <div class="card ranking"><div class="barra-graf"><b>Ranking do período</b><span class="pequeno">Mesmos filtros da tabela · verde Brasil, azul EUA, laranja cripto</span></div><div id="rk-box" style="position:relative"><canvas id="g-rank"></canvas></div></div>
+  </div></section>
+
+  <section id="datas" class="setas"><div class="wrap">
+    <h2 class="tit">Datas e níveis <em>projetados</em></h2>
+    <p class="lead">As datas de ciclo e os níveis citados nos slides, marcados sobre o índice de verdade, com o que o índice fez em volta de cada data. Os números são os fatos; a leitura fica com você.</p>
+    <div class="calls" id="l-calls"></div>
+  </div></section>
+
+  <section id="teses"><div class="wrap">
+    <h2 class="tit">As teses de <em class="ano"></em></h2>
+    <p class="lead">As frases dos slides sobre o cenário, ao lado do número de mercado mais próximo de cada uma, no período escolhido no topo.</p>
+    <div class="teses" id="l-teses"></div>
+  </div></section>
+
+  <section id="montar" class="setas"><div class="wrap">
+    <h2 class="tit">Monte a <em>sua</em> carteira</h2>
+    <p class="lead">Escolha ativos e pesos (de qualquer edição, inclusive o CDI) ou copie uma carteira do Stormer e mude o que quiser. Ela entra no comparador como mais uma linha.</p>
+    <div class="montar">
+      <div class="card">
+        <div class="grupo" style="margin-bottom:10px"><span class="rot">Começar de</span><select class="sel" id="m-base"><option value="">Em branco</option></select></div>
+        <div id="m-linhas"></div>
+        <div class="grupo" style="margin-top:8px"><button class="btn" id="m-add">+ ativo</button><span class="pequeno" id="m-soma"></span></div>
+        <div class="grupo" style="margin-top:12px"><input class="busca" id="m-nome" placeholder="Nome da carteira" style="max-width:260px"><button class="btn cheio" id="m-ok">Levar ao comparador</button></div>
+      </div>
+      <div class="card"><b>Minhas carteiras</b><div id="m-lista" class="pequeno" style="margin-top:8px">Nenhuma ainda.</div><p class="pequeno">Os pesos são redistribuídos para somar 100%. Ficam guardadas só neste navegador.</p></div>
+    </div>
+  </div></section>`;
+}
+
+// ------------------------------------------------------------------ gráficos
+let gComp, gPlacar, gRank; const gCalls = {};
+Chart.defaults.color = "#a3aaa6"; Chart.defaults.font.family = "Inter, Arial, sans-serif"; Chart.defaults.borderColor = "#1c2620";
+const linhaZero = { id: "zero" };
+
+function desenharComp() {
+  const [i0, i1] = janela(); const labels = D.datas.slice(i0, i1 + 1);
+  const series = S.sel.map(info).filter(Boolean);
+  const tr = v => v == null ? null : S.vis === "pct" ? (v - 1) * 100 : S.vis === "b100" ? v * 100 : v * 1000;
+  const ds = series.map(x => ({ label: x.nome, data: x.s.map(tr), borderColor: corDe(x.id), backgroundColor: corDe(x.id), borderWidth: x.id.startsWith("i:") ? 2 : x.id.startsWith("a:") ? 1.6 : 2.6, borderDash: x.id.startsWith("i:") ? [6, 4] : [], pointRadius: 0, pointHoverRadius: 3, tension: 0, spanGaps: true }));
+  const cfg = {
+    type: "line", data: { labels, datasets: ds },
+    options: {
+      responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: "index", intersect: false },
+      plugins: {
+        legend: { display: false },
+        tooltip: { itemSort: (a, b) => b.parsed.y - a.parsed.y, callbacks: { title: it => br(it[0].label), label: c => ` ${c.dataset.label}: ${S.vis === "pct" ? fmtPct(c.parsed.y / 100) : fmtNum(c.parsed.y, S.vis === "b100" ? 1 : 0)}` } },
+        annotation: { annotations: S.vis === "pct" ? { z: { type: "line", yMin: 0, yMax: 0, borderColor: "#55615a", borderWidth: 1 } } : S.vis === "b100" ? { z: { type: "line", yMin: 100, yMax: 100, borderColor: "#55615a", borderWidth: 1 } } : { z: { type: "line", yMin: 1000, yMax: 1000, borderColor: "#55615a", borderWidth: 1 } } }
+      },
+      scales: {
+        x: { ticks: { maxTicksLimit: 10, callback: (v, i) => brc(labels[i]) }, grid: { display: false } },
+        y: { ticks: { callback: v => S.vis === "pct" ? v + "%" : fmtNum(v) }, grid: { color: "#17201b" } }
+      }
+    }
+  };
+  if (gComp) { gComp.data = cfg.data; gComp.options = cfg.options; gComp.update(); } else gComp = new Chart($("#g-comp"), cfg);
+  // chips e legenda
+  $("#chips").innerHTML = series.length ? series.map(x => `<span class="chip"><i style="background:${corDe(x.id)}"></i>${esc(x.nome)}<button title="Tirar" data-rm="${x.id}">×</button></span>`).join("") : `<span class="pequeno">Nada marcado. Escolha à esquerda.</span>`;
+  const rows = series.map(x => ({ x, st: stats(x.s) })).sort((a, b) => (b.st.ret ?? -9) - (a.st.ret ?? -9));
+  $("#leg").innerHTML = `<tr><th>Linha</th><th>Moeda</th><th>Retorno</th><th>Pico</th><th>Vale</th><th>Maior queda do topo</th></tr>` + rows.map(({ x, st }) =>
+    `<tr><td><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${corDe(x.id)};margin-right:6px"></i>${esc(x.nome)} <small class="pequeno">${esc(x.tipo)}${x.falta && x.falta.length ? " · sem dados no início: " + x.falta.join(", ") : ""}</small></td><td>${x.alvo === "USD" ? "US$" : "R$"}</td><td class="${cls(st.ret)}"><b>${fmtPct(st.ret)}</b></td><td>${fmtPct(st.max)} <small class="pequeno">${brc(st.dmax)}</small></td><td>${fmtPct(st.min)} <small class="pequeno">${brc(st.dmin)}</small></td><td>${fmtPct(st.dd)}</td></tr>`).join("");
+  salvarHash();
+}
+
+function desenharPlacar() {
+  const cs = D.carteiras.filter(c => c.edicao === S.ed);
+  const ids = cs.map(c => "c:" + c.id).concat(["i:CDI", "i:IBOV", "i:SPX", "i:NDX"]);
+  const rows = ids.map(id => { const x = info(id); return { id, nome: x.nome.replace(" " + S.ed, ""), r: stats(x.s).ret, moeda: x.alvo }; }).sort((a, b) => b.r - a.r);
+  const cfg = {
+    type: "bar",
+    data: { labels: rows.map(r => r.nome + (r.moeda === "USD" ? " (US$)" : " (R$)")), datasets: [{ data: rows.map(r => r.r * 100), backgroundColor: rows.map(r => r.id.startsWith("i:") ? "#3b4a42" : r.r >= 0 ? "#38d860" : "#ff5a5a"), borderRadius: 4 }] },
+    options: {
+      indexAxis: "y", responsive: true, maintainAspectRatio: false, animation: false,
+      plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => " " + fmtPct(c.parsed.x / 100) } }, annotation: { annotations: {} } },
+      scales: { x: { ticks: { callback: v => v + "%" }, grid: { color: "#17201b" } }, y: { grid: { display: false }, ticks: { color: "#fff", font: { size: 13 } } } },
+      onClick: (e, el) => { if (!el.length) return; const id = rows[el[0].index].id; if (!S.sel.includes(id)) S.sel.push(id); desenharComp(); listarOpcoes(); location.hash = "comparador"; }
+    }
+  };
+  if (gPlacar) { gPlacar.data = cfg.data; gPlacar.options = cfg.options; gPlacar.update(); } else gPlacar = new Chart($("#g-placar"), cfg);
+  // KPIs
+  const atv = linhasAtivos(D.edicoes.find(e => e.ano === S.ed).ativos);
+  const ok = atv.filter(a => a.ret != null).sort((a, b) => b.ret - a.ret);
+  const pos = ok.filter(a => a.ret > 0).length;
+  const bm = k => stats(info("i:" + k).s).ret;
+  const melhorCart = rows.filter(r => r.id.startsWith("c:"))[0];
+  $("#p-kpis").innerHTML = [
+    ["CDI", fmtPct(bm("CDI")), `${alvoDe("BRL") === "USD" ? "em US$" : "em R$"}`, cls(bm("CDI"))],
+    ["Ibovespa", fmtPct(bm("IBOV")), alvoDe("BRL") === "USD" ? "em US$" : "em R$", cls(bm("IBOV"))],
+    ["S&P 500", fmtPct(bm("SPX")), (alvoDe("USD") === "BRL" ? "em R$" : "em US$") + (S.modo === "t" ? ", com dividendos" : ""), cls(bm("SPX"))],
+    ["Melhor carteira", fmtPct(melhorCart?.r), esc(melhorCart?.nome || ""), cls(melhorCart?.r)],
+    ["Maior alta", ok[0] ? fmtPct(ok[0].ret) : "—", ok[0] ? ok[0].id + " · " + esc(ok[0].nome) : "", "pos"],
+    ["Maior queda", ok.length ? fmtPct(ok[ok.length - 1].ret) : "—", ok.length ? ok[ok.length - 1].id + " · " + esc(ok[ok.length - 1].nome) : "", "neg"],
+    ["Ativos no positivo", `${pos} de ${ok.length}`, `${Math.round(pos / ok.length * 100)}% dos ativos citados`, ""],
+  ].map(([r, v, e, c]) => `<div class="kpi"><div class="r">${r}</div><div class="v ${c}">${v}</div><div class="e">${e}</div></div>`).join("");
+  const ed = D.edicoes.find(e => e.ano === S.ed);
+  $("#p-ano").textContent = S.ed;
+  $("#p-lead").innerHTML = `De <b>${br(D.datas[janela()[0]])}</b> a <b>${br(D.datas[janela()[1]])}</b>${S.ini !== ed.inicio || S.fim !== ed.fim ? " (período mudado à mão; o padrão é " + esc(ed.rotulo) + ")" : ""}. ${ed.ativos.length} ativos em ${cs.length} carteiras. Moeda: ${S.cur === "orig" ? "cada carteira na sua moeda (Brasil em R$; EUA e cripto em US$)" : S.cur === "BRL" ? "tudo em reais" : "tudo em dólares"}.`;
+}
+
+// ------------------------------------------------------------------ painel de seleção
+function listarOpcoes() {
+  const q = S.busca.trim().toLowerCase(); const box = $("#opcoes"); let h = "";
+  const ok = (...t) => !q || t.join(" ").toLowerCase().includes(q);
+  const op = (id, nome, sub, r) => `<label class="op"><input type="checkbox" data-id="${id}" ${S.sel.includes(id) ? "checked" : ""}><span class="n">${esc(nome)}<small>${esc(sub)}</small></span><span class="rr ${cls(r)}">${fmtPct(r)}</span></label>`;
+  $("#l-todos").style.display = S.aba === "a" ? "" : "none";
+  if (S.aba === "c") {
+    for (const ano of [S.ed, S.ed === 2025 ? 2026 : 2025]) {
+      const cs = D.carteiras.filter(c => c.edicao === ano && ok(c.nome, c.slide, ano));
+      if (!cs.length) continue; h += `<div class="gr">Edição ${ano}</div>`;
+      cs.forEach(c => { h += op("c:" + c.id, c.nome + " " + ano, c.moeda === "BRL" ? "R$" : "US$", stats(info("c:" + c.id).s).ret); });
+    }
+    if (S.custom.length) { h += `<div class="gr">Minhas carteiras</div>`; S.custom.forEach(c => { h += op("u:" + c.id, c.nome, "", stats(info("u:" + c.id).s).ret); }); }
+  } else if (S.aba === "i") {
+    D.indices.forEach(x => { if (ok(x.nome)) h += op("i:" + x.id, x.nome, x.moeda === "BRL" ? "R$" : "US$", stats(info("i:" + x.id).s).ret); });
+  } else {
+    const ed = D.edicoes.find(e => e.ano === S.ed);
+    const lista = S.todos ? D.ativos.map(a => a.id) : ed.ativos;
+    for (const merc of ["Brasil", "EUA", "Cripto"]) {
+      const as = D.ativos.filter(a => a.mercado === merc && lista.includes(a.id) && ok(a.id, a.nome, a.tema, a.classe, a.slide));
+      if (!as.length) continue; h += `<div class="gr">${merc}</div>`;
+      as.forEach(a => { h += op("a:" + a.id, a.id, a.nome + (ed.ativos.includes(a.id) ? "" : " · só em " + (S.ed === 2025 ? 2026 : 2025)), stats(info("a:" + a.id).s).ret); });
+    }
+  }
+  box.innerHTML = h || `<div class="vazio">Nada encontrado.</div>`;
+  $$("#abas button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === S.aba));
+}
+
+// ------------------------------------------------------------------ carteiras
+function desenharCarteiras() {
+  const cs = D.carteiras.filter(c => c.edicao === S.ed);
+  const bms = { CDI: stats(info("i:CDI").s).ret, IBOV: stats(info("i:IBOV").s).ret, SPX: stats(info("i:SPX").s).ret };
+  $("#l-carts").innerHTML = cs.map(c => {
+    const alvo = alvoDe(c.moeda); const pw = pesosCarteira(c);
+    const r = serieCarteira(pw.itens, alvo); const st = stats(r.s);
+    const val = r.partes.filter(p => p.s[0] != null); const pv = val.reduce((a, p) => a + p.peso, 0);
+    const linhas = r.partes.map(p => { const ra = p.s[0] == null ? null : [...p.s].reverse().find(v => v != null) - 1; return { ...p, ra, contrib: ra == null ? null : p.peso / pv * ra }; });
+    const maxAbs = Math.max(...linhas.map(l => Math.abs(l.contrib || 0)), 1e-9);
+    const soma = c.itens.reduce((a, x) => a + x.peso, 0);
+    const temResto = Math.abs(soma - 100) > 1e-6;
+    return `<div class="card cart">
+      <div class="topo"><div><h3 class="tit">${esc(c.nome)}</h3><div class="slide">Slide: "${esc(c.slide)}" · p. ${c.pagina} do PDF · em ${alvo === "USD" ? "US$" : "R$"}</div></div>
+      <div class="ret ${cls(st.ret)}">${fmtPct(st.ret)}</div></div>
+      <div class="vs"><span class="tag">vs CDI <b class="${cls(st.ret - bms.CDI)}">${fmtPP(st.ret - bms.CDI)}</b></span><span class="tag">vs Ibovespa <b class="${cls(st.ret - bms.IBOV)}">${fmtPP(st.ret - bms.IBOV)}</b></span><span class="tag">vs S&amp;P 500 <b class="${cls(st.ret - bms.SPX)}">${fmtPP(st.ret - bms.SPX)}</b></span><span class="tag">pico <b>${fmtPct(st.max)}</b> em ${brc(st.dmax)}</span><span class="tag">vale <b>${fmtPct(st.min)}</b> em ${brc(st.dmin)}</span></div>
+      <table class="comp-tab"><tr><th>Ativo</th><th>No slide</th><th>Peso usado</th><th>Retorno</th><th>Contribuição</th><th></th></tr>
+      ${linhas.map(l => `<tr><td><b>${l.ativo}</b> <small class="pequeno">${esc(AT[l.ativo]?.nome || (l.ativo === "CDI" ? "sobra no CDI" : ""))}</small></td><td>${esc(l.origem === "sobra" ? "sobra" : l.origem.replace(/ do setor, dividido igualmente/, " ÷ setor"))}</td><td>${fmtNum(l.peso / pv * 100, 1)}%</td><td class="${cls(l.ra)}">${fmtPct(l.ra)}</td><td class="${cls(l.contrib)}">${fmtPP(l.contrib)}</td><td style="width:70px"><span class="barrinha" style="width:${Math.round(Math.abs(l.contrib || 0) / maxAbs * 60)}px;background:${(l.contrib || 0) >= 0 ? "#38d860" : "#ff5a5a"}"></span></td></tr>`).join("")}
+      </table>
+      ${c.nota ? `<div class="nota">${esc(c.nota)}</div>` : ""}
+      ${r.falta.length ? `<div class="nota neg">Sem preço no início do período: ${r.falta.join(", ")} (fora da conta).</div>` : ""}
+      <div class="acoes"><button class="btn" data-addc="${c.id}">${S.sel.includes("c:" + c.id) ? "No comparador ✓" : "Levar ao comparador"}</button><button class="btn" data-abrir="${c.id}">Comparar com os ativos dela</button>${temResto ? `<button class="btn" data-resto="${c.id}">${S.resto[c.id] === "caixa" ? "Sobra no " + (c.moeda === "BRL" ? "CDI" : "BOXX") + " ✓ (voltar a redistribuir)" : "Deixar os " + fmtNum(100 - soma) + "% de sobra no " + (c.moeda === "BRL" ? "CDI" : "BOXX")}</button>` : ""}<button class="btn" data-copiar="${c.id}">Copiar e editar</button></div>
+    </div>`;
+  }).join("");
+}
+
+// ------------------------------------------------------------------ ativos
+const BM_MERC = { Brasil: "IBOV", EUA: "SPX", Cripto: "BTC" };
+function linhasAtivos(ids) {
+  return ids.map(k => {
+    const a = AT[k]; const alvo = alvoDe(a.moeda); const s = serieSimples(k, alvo); const st = stats(s);
+    const bmk = BM_MERC[a.mercado]; const bs = bmk === "BTC" ? serieSimples("BTC", alvo) : serieSimples(bmk, alvo); const bret = stats(bs).ret;
+    const carts = D.carteiras.filter(c => c.edicao === S.ed && c.itens.some(i => i.ativo === k));
+    return { ...a, alvo, ...st, vs: st.ret == null ? null : st.ret - bret, bmk, carts };
+  });
+}
+function desenharAtivos() {
+  const ed = D.edicoes.find(e => e.ano === S.ed);
+  let rows = linhasAtivos(ed.ativos);
+  const f = S.filtro;
+  rows = rows.filter(r => (f.merc === "todos" || r.mercado === f.merc) && (f.classe === "todas" || r.classe === f.classe) && (f.cart === "todas" || r.carts.some(c => c.id === f.cart)));
+  const { col, dir } = S.ord;
+  rows.sort((a, b) => { const x = a[col], y = b[col]; if (typeof x === "string") return dir * x.localeCompare(y); return dir * ((x ?? -1e9) - (y ?? -1e9)); });
+  const cols = [["", ""], ["id", "Ativo"], ["mercado", "Mercado"], ["classe", "Classe · tema"], ["", "Carteira (peso no slide)"], ["ret", "Retorno"], ["vs", "vs índice"], ["max", "Pico"], ["min", "Vale"], ["dd", "Maior queda do topo"]];
+  const seta = c => S.ord.col === c ? (S.ord.dir < 0 ? " ▼" : " ▲") : "";
+  $("#t-ativos").innerHTML = `<thead><tr>${cols.map(([c, t], i) => `<th class="${i <= 4 ? "l" : ""}" ${c ? `data-ord="${c}"` : ""}>${t}${seta(c)}</th>`).join("")}</tr></thead><tbody>` +
+    rows.map(r => `<tr><td class="l"><input type="checkbox" data-id="a:${r.id}" ${S.sel.includes("a:" + r.id) ? "checked" : ""} style="accent-color:#38d860"></td>
+      <td class="l"><span class="tk">${r.id}</span> <small>${esc(r.nome)}</small>${r.slide !== r.id ? `<br><small>no slide: ${esc(r.slide)}</small>` : ""}${r.nota ? `<br><small title="${esc(r.nota)}">ⓘ ${esc(r.nota.slice(0, 70))}${r.nota.length > 70 ? "…" : ""}</small>` : ""}</td>
+      <td class="l"><span style="color:${COR_MERC[r.mercado]}">●</span> ${r.mercado} <small>${r.alvo === "USD" ? "US$" : "R$"}</small></td>
+      <td class="l">${esc(r.classe)} <small>· ${esc(r.tema)}</small></td>
+      <td class="l"><small>${r.carts.map(c => { const it = c.itens.find(i => i.ativo === r.id); return esc(c.nome) + " (" + esc(it.origem.replace(/ do setor, dividido igualmente/, " no setor")) + ")"; }).join("<br>")}</small></td>
+      <td class="${cls(r.ret)}"><b>${fmtPct(r.ret)}</b></td>
+      <td class="${cls(r.vs)}">${fmtPP(r.vs)} <small>${r.bmk === "IBOV" ? "Ibov" : r.bmk === "SPX" ? "S&P" : "BTC"}</small></td>
+      <td>${fmtPct(r.max)} <small>${brc(r.dmax)}</small></td><td>${fmtPct(r.min)} <small>${brc(r.dmin)}</small></td><td>${fmtPct(r.dd)}</td></tr>`).join("") + `</tbody>`;
+  // ranking
+  const rk = rows.filter(r => r.ret != null).sort((a, b) => b.ret - a.ret);
+  $("#rk-box").style.height = Math.max(160, rk.length * 21 + 40) + "px";
+  const cfg = {
+    type: "bar", data: { labels: rk.map(r => r.id), datasets: [{ data: rk.map(r => r.ret * 100), backgroundColor: rk.map(r => COR_MERC[r.mercado]), borderRadius: 3 }] },
+    options: { indexAxis: "y", responsive: true, maintainAspectRatio: false, animation: false, plugins: { legend: { display: false }, tooltip: { callbacks: { label: c => ` ${rk[c.dataIndex].nome}: ${fmtPct(c.parsed.x / 100)}` } }, annotation: { annotations: {} } },
+      scales: { x: { position: "top", ticks: { callback: v => v + "%" }, grid: { color: "#17201b" } }, y: { ticks: { color: "#fff", autoSkip: false, font: { size: 11 } }, grid: { display: false } } } }
+  };
+  if (gRank) gRank.destroy(); gRank = new Chart($("#g-rank"), cfg);
+  $("#f-graf").dataset.ids = rows.map(r => "a:" + r.id).join(",");
+}
+function preencherFiltros() {
+  const ed = D.edicoes.find(e => e.ano === S.ed);
+  const classes = [...new Set(ed.ativos.map(k => AT[k].classe))];
+  $("#f-classe").innerHTML = `<option value="todas">Todas</option>` + classes.map(c => `<option ${S.filtro.classe === c ? "selected" : ""}>${c}</option>`).join("");
+  if (!classes.includes(S.filtro.classe)) S.filtro.classe = "todas";
+  const cs = D.carteiras.filter(c => c.edicao === S.ed);
+  if (!cs.some(c => c.id === S.filtro.cart)) S.filtro.cart = "todas";
+  $("#f-cart").innerHTML = `<option value="todas">Todas</option>` + cs.map(c => `<option value="${c.id}" ${S.filtro.cart === c.id ? "selected" : ""}>${esc(c.nome)}</option>`).join("");
+  $$("#f-merc button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === S.filtro.merc));
+}
+
+// ------------------------------------------------------------------ datas e níveis
+function desenharCalls() {
+  const calls = D.calls.filter(c => c.edicao === S.ed);
+  const indices = [...new Set(calls.map(c => c.indice))];
+  const box = $("#l-calls"); box.innerHTML = "";
+  Object.values(gCalls).forEach(g => g.destroy());
+  const ed = D.edicoes.find(e => e.ano === S.ed);
+  const i0 = idxAte(S.ed + "-01-02"), i1 = idxAte(S.ed === 2025 ? "2025-12-31" : D.fim);
+  for (const k of indices) {
+    const nome = IN[k].nome;
+    const cs = calls.filter(c => c.indice === k);
+    const labels = D.datas.slice(i0, i1 + 1); const vals = D.series[k].p.slice(i0, i1 + 1);
+    const ix = iso => Math.min(Math.max(idxAte(iso) - i0, 0), labels.length - 1);
+    const ann = {};
+    cs.forEach((c, n) => {
+      if (c.tipo === "data") ann["c" + n] = { type: "line", xMin: ix(c.de), xMax: ix(c.de), borderColor: "#38d860", borderWidth: 2, label: { display: true, content: brc(c.de).slice(0, 5), position: "start", backgroundColor: "#38d860", color: "#000", font: { weight: "bold", size: 11 } } };
+      if (c.tipo === "faixa") ann["c" + n] = { type: "box", xMin: ix(c.de), xMax: ix(c.ate), backgroundColor: "rgba(56,216,96,.10)", borderColor: "rgba(56,216,96,.35)", borderWidth: 1 };
+      if (c.tipo === "nivel") ann["c" + n] = { type: "line", yMin: c.nivel, yMax: c.nivel, borderColor: "#ffd23f", borderWidth: 2, borderDash: [6, 4], label: { display: true, content: fmtNum(c.nivel_de ? c.nivel_de : c.nivel) + (c.nivel_ate ? "–" + fmtNum(c.nivel_ate) : ""), position: "end", backgroundColor: "#ffd23f", color: "#000", font: { weight: "bold", size: 11 } } };
+    });
+    ann.ini = { type: "line", xMin: ix(ed.inicio), xMax: ix(ed.inicio), borderColor: "#666", borderWidth: 1, borderDash: [2, 3], label: { display: true, content: "20/01", position: "end", backgroundColor: "#333", font: { size: 10 } } };
+    const div = document.createElement("div"); div.className = "card";
+    div.innerHTML = `<div class="barra-graf"><b>${nome} em ${S.ed}, em pontos</b><span class="pequeno">Linhas verdes: datas · faixas verdes: períodos · amarelo: níveis</span></div><div style="position:relative;height:380px"><canvas></canvas></div><div class="lista-calls" style="margin-top:14px"></div>`;
+    box.appendChild(div);
+    gCalls[k] = new Chart($("canvas", div), {
+      type: "line", data: { labels, datasets: [{ data: vals, borderColor: k === "IBOV" ? "#ffd23f" : "#4f8cff", borderWidth: 2, pointRadius: 0, tension: 0 }] },
+      options: { responsive: true, maintainAspectRatio: false, animation: false, interaction: { mode: "index", intersect: false }, plugins: { legend: { display: false }, annotation: { annotations: ann }, tooltip: { callbacks: { title: it => br(it[0].label), label: c => " " + fmtNum(c.parsed.y, 0) + " pontos" } } },
+        scales: { x: { ticks: { maxTicksLimit: 12, callback: (v, i) => brc(labels[i]).slice(0, 5) }, grid: { display: false } }, y: { ticks: { callback: v => fmtNum(v) }, grid: { color: "#17201b" } } } }
+    });
+    $(".lista-calls", div).innerHTML = cs.map(c => `<div class="call"><div class="q">${c.tipo === "nivel" ? fmtNum(c.nivel_de || c.nivel) + (c.nivel_ate ? "–" + fmtNum(c.nivel_ate) : "") + " pts" : c.de === c.ate ? br(c.de) : brc(c.de).slice(0, 5) + " a " + brc(c.ate).slice(0, 5)}<div class="pequeno" style="font-family:Inter;font-weight:400">p. ${c.pagina} do PDF</div></div><div>"${esc(c.texto)}"<div class="res">${resultadoCall(c, k)}</div></div></div>`).join("");
+  }
+}
+function resultadoCall(c, k) {
+  const P = D.series[k].p; const fimDados = D.fim;
+  if (c.de > fimDados) return "Data ainda não chegou.";
+  const fmt = (a, b) => { const r = P[b] / P[a] - 1; return `<b class="${cls(r)}">${fmtPct(r)}</b>`; };
+  if (c.tipo === "data") {
+    const i = idxAte(c.de); const a = Math.max(i - 10, 0), b = Math.min(i + 10, idxAte(fimDados));
+    let imx = a, imn = a; for (let j = a; j <= b; j++) { if (P[j] > P[imx]) imx = j; if (P[j] < P[imn]) imn = j; }
+    const dia = D.datas[i] === c.de ? "" : ` (sem pregão no dia; fechamento de ${br(D.datas[i])})`;
+    return `Fechamento: <b>${fmtNum(P[i])}</b>${dia}. 10 pregões antes → dia: ${fmt(a, i)} · dia → 10 pregões depois: ${b > i ? fmt(i, b) : "—"}. Na janela de ±10 pregões, a máxima foi em <b>${br(D.datas[imx])}</b> e a mínima em <b>${br(D.datas[imn])}</b>.`;
+  }
+  if (c.tipo === "faixa") {
+    const a = Math.max(idxAte(c.de) - (D.datas[idxAte(c.de)] < c.de ? 0 : 1), 0), b = idxAte(c.ate);
+    let imx = a, imn = a; for (let j = a; j <= b; j++) { if (P[j] > P[imx]) imx = j; if (P[j] < P[imn]) imn = j; }
+    return `Variação no período: ${fmt(a, b)} (de ${fmtNum(P[a])} a ${fmtNum(P[b])}). Máxima em <b>${br(D.datas[imx])}</b> (${fmtNum(P[imx])}), mínima em <b>${br(D.datas[imn])}</b> (${fmtNum(P[imn])}).${c.ate > fimDados ? " Período ainda em curso." : ""}`;
+  }
+  if (c.tipo === "nivel") {
+    const a = idxAte(S.ed + "-01-02"), b = idxAte(S.ed === 2025 ? "2025-12-31" : fimDados);
+    let imx = a, imn = a; for (let j = a; j <= b; j++) { if (P[j] > P[imx]) imx = j; if (P[j] < P[imn]) imn = j; }
+    const alvo = c.nivel; const ext = alvo > P[a] ? imx : imn; const quem = ext === imx ? "Máxima" : "Mínima";
+    const dist = P[ext] / alvo - 1;
+    // primeira vez que tocou o nível
+    let toque = null; for (let j = a; j <= b; j++) { const lo = c.nivel_de || alvo, hi = c.nivel_ate || alvo; if ((alvo > P[a] && P[j] >= lo) || (alvo <= P[a] && P[j] <= hi)) { toque = j; break; } }
+    return `${quem} de fechamento em ${S.ed}: <b>${fmtNum(P[ext])}</b> em <b>${br(D.datas[ext])}</b> (${fmtPct(dist)} em relação ao nível). ${toque != null ? `Fechou ${alvo > P[a] ? "acima" : "abaixo"} do nível pela primeira vez em <b>${br(D.datas[toque])}</b>.` : `Não fechou ${alvo > P[a] ? "acima" : "abaixo"} do nível no ano.`} Primeiro pregão do ano: ${fmtNum(P[a])}; máxima do ano ${fmtNum(P[imx])} (${brc(D.datas[imx])}), mínima ${fmtNum(P[imn])} (${brc(D.datas[imn])}).`;
+  }
+  return "";
+}
+
+// ------------------------------------------------------------------ teses
+function desenharTeses() {
+  const ts = D.teses.filter(t => t.edicao === S.ed);
+  const desc = { SPX: "S&P 500", IBOV: "Ibovespa", BTC: "Bitcoin" };
+  $("#l-teses").innerHTML = ts.map(t => {
+    const id = t.medida === "BTC" ? "a:BTC" : "i:" + t.medida; const x = info(id); const st = stats(x.s);
+    return `<div class="tese"><blockquote>"${esc(t.texto)}"</blockquote><div class="m">p. ${t.pagina} do PDF · ${desc[t.medida]} de ${brc(D.datas[janela()[0]])} a ${brc(D.datas[janela()[1]])}: <b class="${cls(st.ret)}">${fmtPct(st.ret)}</b> (${x.alvo === "USD" ? "US$" : "R$"}) · pico ${fmtPct(st.max)} em ${brc(st.dmax)} · vale ${fmtPct(st.min)} em ${brc(st.dmin)}</div></div>`;
+  }).join("");
+}
+
+// ------------------------------------------------------------------ monte a sua
+let mLinhas = [];
+function opcoesAtivos(sel) {
+  return `<option value="CDI" ${sel === "CDI" ? "selected" : ""}>CDI</option>` + ["Brasil", "EUA", "Cripto"].map(m => `<optgroup label="${m}">` + D.ativos.filter(a => a.mercado === m).map(a => `<option value="${a.id}" ${sel === a.id ? "selected" : ""}>${a.id} · ${esc(a.nome)}</option>`).join("") + `</optgroup>`).join("");
+}
+function desenharMontar() {
+  $("#m-linhas").innerHTML = mLinhas.map((l, i) => `<div class="linha-m"><select data-mi="${i}" data-campo="ativo">${opcoesAtivos(l.ativo)}</select><input type="number" min="0" step="1" value="${l.peso}" data-mi="${i}" data-campo="peso" title="peso em %"><button class="btn" data-mrm="${i}" title="Tirar">×</button></div>`).join("") || `<div class="pequeno">Adicione ativos.</div>`;
+  const soma = mLinhas.reduce((a, l) => a + (+l.peso || 0), 0);
+  $("#m-soma").textContent = `Soma dos pesos: ${fmtNum(soma, 1)}%`;
+  $("#m-lista").innerHTML = S.custom.length ? S.custom.map(c => `<div style="display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px solid #18211c"><span><b style="color:#fff">${esc(c.nome)}</b> · ${c.itens.map(i => i.ativo + " " + fmtNum(i.peso, 1) + "%").join(", ")}</span><button class="btn" data-urm="${c.id}">apagar</button></div>`).join("") : "Nenhuma ainda.";
+  $("#m-base").innerHTML = `<option value="">Em branco</option>` + D.carteiras.map(c => `<option value="${c.id}">${esc(c.nome)} ${c.edicao}</option>`).join("");
+}
+function salvarCustom() { try { localStorage.setItem("ga-custom", JSON.stringify(S.custom)); } catch (e) { } }
+
+// ------------------------------------------------------------------ estado e URL
+function salvarHash() {
+  const p = new URLSearchParams({ ed: S.ed, ini: S.ini, fim: S.fim, cur: S.cur, modo: S.modo, vis: S.vis, sel: S.sel.filter(x => !x.startsWith("u:")).join(",") });
+  history.replaceState(null, "", "#" + p.toString());
+}
+function lerHash() {
+  const h = location.hash.slice(1); if (!h.includes("ed=")) return false;
+  const p = new URLSearchParams(h);
+  S.ed = +p.get("ed") || 2026; S.ini = p.get("ini"); S.fim = p.get("fim"); S.cur = p.get("cur") || "orig"; S.modo = p.get("modo") || "t"; S.vis = p.get("vis") || "pct";
+  S.sel = (p.get("sel") || "").split(",").filter(x => x && (x.startsWith("a:") ? AT[x.slice(2)] : x.startsWith("c:") ? CA[x.slice(2)] : IN[x.slice(2)]));
+  return true;
+}
+function padraoSel() { S.sel = D.carteiras.filter(c => c.edicao === S.ed).map(c => "c:" + c.id).concat(["i:CDI", "i:IBOV", "i:SPX"]); }
+function mudarEdicao(ano, manterSel) {
+  S.ed = ano; const e = D.edicoes.find(x => x.ano === ano); S.ini = e.inicio; S.fim = e.fim;
+  if (!manterSel) padraoSel();
+}
+function tudo() {
+  $$("#c-ed button").forEach(b => b.setAttribute("aria-pressed", +b.dataset.v === S.ed));
+  $$("#c-cur button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === S.cur));
+  $$("#c-modo button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === S.modo));
+  $$("#c-vis button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === S.vis));
+  $("#c-ini").value = S.ini; $("#c-fim").value = S.fim;
+  $$(".ano").forEach(e => e.textContent = S.ed);
+  preencherFiltros();
+  desenharPlacar(); listarOpcoes(); desenharComp(); desenharCarteiras(); desenharAtivos(); desenharCalls(); desenharTeses();
+}
+
+// ------------------------------------------------------------------ eventos
+function ligar() {
+  $("#c-ed").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; mudarEdicao(+b.dataset.v); tudo(); });
+  $("#c-cur").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; S.cur = b.dataset.v; tudo(); });
+  $("#c-modo").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; S.modo = b.dataset.v; tudo(); });
+  $("#c-vis").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; S.vis = b.dataset.v; $$("#c-vis button").forEach(x => x.setAttribute("aria-pressed", x === b)); desenharComp(); });
+  const datas = () => { let a = $("#c-ini").value, b = $("#c-fim").value; if (!a || !b) return; if (a < D.datas[0]) a = D.datas[0]; if (b > D.fim) b = D.fim; if (b <= a) return; S.ini = a; S.fim = b; tudo(); };
+  $("#c-ini").addEventListener("change", datas); $("#c-fim").addEventListener("change", datas);
+  $("#c-ini").min = $("#c-fim").min = D.datas[0]; $("#c-ini").max = $("#c-fim").max = D.fim;
+  $("#c-reset").addEventListener("click", () => { mudarEdicao(S.ed, true); tudo(); });
+  window.addEventListener("hashchange", () => { if (location.hash.includes("ed=") && lerHash()) tudo(); });
+  $("#abas").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; S.aba = b.dataset.v; listarOpcoes(); });
+  $("#busca").addEventListener("input", e => { S.busca = e.target.value; listarOpcoes(); });
+  $("#todos").addEventListener("change", e => { S.todos = e.target.checked; listarOpcoes(); });
+  const alternar = (id, on) => { if (on && !S.sel.includes(id)) S.sel.push(id); if (!on) S.sel = S.sel.filter(x => x !== id); };
+  document.addEventListener("change", e => {
+    const t = e.target;
+    if (t.matches("#opcoes input[data-id], #t-ativos input[data-id]")) { alternar(t.dataset.id, t.checked); desenharComp(); if (t.closest("#t-ativos")) listarOpcoes(); }
+    if (t.matches("[data-mi]")) { mLinhas[+t.dataset.mi][t.dataset.campo] = t.dataset.campo === "peso" ? +t.value : t.value; desenharMontar(); }
+    if (t.id === "f-classe") { S.filtro.classe = t.value; desenharAtivos(); }
+    if (t.id === "f-cart") { S.filtro.cart = t.value; desenharAtivos(); }
+    if (t.id === "m-base") { const c = CA[t.value]; mLinhas = c ? pesosCarteira(c).itens.map(i => ({ ativo: i.ativo, peso: +(i.peso * 100).toFixed(2) })) : []; if (c) $("#m-nome").value = c.nome + " " + c.edicao + " (editada)"; desenharMontar(); }
+  });
+  document.addEventListener("click", e => {
+    const t = e.target.closest("button, th[data-ord]"); if (!t) return;
+    if (t.dataset.rm) { S.sel = S.sel.filter(x => x !== t.dataset.rm); desenharComp(); listarOpcoes(); }
+    if (t.dataset.at) {
+      const a = t.dataset.at;
+      if (a === "padrao") padraoSel();
+      if (a === "limpar") S.sel = [];
+      if (a === "top" || a === "pior") { const ed = D.edicoes.find(x => x.ano === S.ed); const r = linhasAtivos(ed.ativos).filter(x => x.ret != null).sort((x, y) => a === "top" ? y.ret - x.ret : x.ret - y.ret).slice(0, 5); S.sel = r.map(x => "a:" + x.id).concat(["i:CDI", "i:IBOV", "i:SPX"]); }
+      desenharComp(); listarOpcoes();
+    }
+    if (t.dataset.addc) { alternar("c:" + t.dataset.addc, !S.sel.includes("c:" + t.dataset.addc)); desenharComp(); listarOpcoes(); desenharCarteiras(); }
+    if (t.dataset.abrir) { const c = CA[t.dataset.abrir]; S.sel = ["c:" + c.id].concat(c.itens.map(i => "a:" + i.ativo)); desenharComp(); listarOpcoes(); location.hash = "comparador"; }
+    if (t.dataset.resto) { S.resto[t.dataset.resto] = S.resto[t.dataset.resto] === "caixa" ? "" : "caixa"; tudo(); }
+    if (t.dataset.copiar) { const c = CA[t.dataset.copiar]; mLinhas = pesosCarteira(c).itens.map(i => ({ ativo: i.ativo, peso: +(i.peso * 100).toFixed(2) })); $("#m-nome").value = c.nome + " " + c.edicao + " (editada)"; desenharMontar(); location.hash = "montar"; }
+    if (t.dataset.ord) { const c = t.dataset.ord; S.ord = { col: c, dir: S.ord.col === c ? -S.ord.dir : (["id", "mercado", "classe"].includes(c) ? 1 : -1) }; desenharAtivos(); }
+    if (t.id === "f-graf") { S.sel = (t.dataset.ids || "").split(",").filter(Boolean).slice(0, 40).concat(["i:CDI", "i:IBOV", "i:SPX"]); desenharComp(); listarOpcoes(); location.hash = "comparador"; }
+    if (t.closest("#f-merc") && t.dataset.v) { S.filtro.merc = t.dataset.v; preencherFiltros(); desenharAtivos(); }
+    if (t.id === "m-add") { mLinhas.push({ ativo: "PLTR", peso: 10 }); desenharMontar(); }
+    if (t.dataset.mrm != null) { mLinhas.splice(+t.dataset.mrm, 1); desenharMontar(); }
+    if (t.id === "m-ok") {
+      const itens = mLinhas.filter(l => +l.peso > 0); const soma = itens.reduce((a, l) => a + +l.peso, 0); if (!soma) return;
+      const id = "m" + Date.now().toString(36); S.custom.push({ id, nome: $("#m-nome").value.trim() || "Minha carteira " + (S.custom.length + 1), itens: itens.map(l => ({ ativo: l.ativo, peso: +l.peso / soma * 100 })) });
+      salvarCustom(); S.sel.push("u:" + id); desenharMontar(); desenharComp(); S.aba = "c"; listarOpcoes(); location.hash = "comparador";
+    }
+    if (t.dataset.urm) { S.custom = S.custom.filter(c => c.id !== t.dataset.urm); S.sel = S.sel.filter(x => x !== "u:" + t.dataset.urm); salvarCustom(); desenharMontar(); desenharComp(); listarOpcoes(); }
+    if (t.id === "png") baixarPNG();
+    if (t.id === "csv") baixarCSV();
+    if (t.id === "link") { salvarHash(); navigator.clipboard?.writeText(location.href); t.textContent = "Link copiado"; setTimeout(() => t.textContent = "Copiar link", 1500); }
+  });
+}
+function baixar(nome, url) { const a = document.createElement("a"); a.href = url; a.download = nome; a.click(); }
+function baixarPNG() {
+  // fundo preto + título + legenda, pronto para virar card
+  const src = $("#g-comp"); const W = src.width, H = src.height; const series = S.sel.map(info).filter(Boolean);
+  const esc_ = window.devicePixelRatio || 1; const pad = 30 * esc_, topo = 90 * esc_, leg = (Math.ceil(series.length / 3) * 26 + 40) * esc_;
+  const c = document.createElement("canvas"); c.width = W + pad * 2; c.height = H + topo + leg; const x = c.getContext("2d");
+  x.fillStyle = "#000"; x.fillRect(0, 0, c.width, c.height);
+  x.fillStyle = "#38d860"; x.font = `700 ${34 * esc_}px "Barlow Condensed", sans-serif`; x.fillText("A GRANDE APOSTA " + S.ed, pad, 46 * esc_);
+  x.fillStyle = "#a3aaa6"; x.font = `400 ${15 * esc_}px Inter, sans-serif`; x.fillText(`${br(D.datas[janela()[0]])} a ${br(D.datas[janela()[1]])} · ${S.cur === "orig" ? "moeda original" : S.cur === "BRL" ? "em reais" : "em dólares"} · ${S.modo === "t" ? "com proventos" : "só preço"}`, pad, 72 * esc_);
+  x.drawImage(src, pad, topo);
+  x.font = `500 ${14 * esc_}px Inter, sans-serif`;
+  series.forEach((s, i) => { const col = i % 3, lin = Math.floor(i / 3); const px = pad + col * (W / 3), py = topo + H + (24 + lin * 26) * esc_; x.fillStyle = corDe(s.id); x.fillRect(px, py - 10 * esc_, 12 * esc_, 12 * esc_); x.fillStyle = "#fff"; x.fillText(`${s.nome}  ${fmtPct(stats(s.s).ret)}`, px + 18 * esc_, py); });
+  x.fillStyle = "#6f777b"; x.font = `400 ${12 * esc_}px Inter, sans-serif`; x.fillText("liberta · fontes: Yahoo Finance, Banco Central, B3", pad, c.height - 12 * esc_);
+  baixar(`grande-aposta-${S.ed}.png`, c.toDataURL("image/png"));
+}
+function baixarCSV() {
+  const [i0, i1] = janela(); const series = S.sel.map(info).filter(Boolean);
+  let txt = "data;" + series.map(s => `"${s.nome} (${s.alvo})"`).join(";") + "\n";
+  for (let j = 0; j <= i1 - i0; j++) txt += D.datas[i0 + j] + ";" + series.map(s => s.s[j] == null ? "" : ((s.s[j] - 1) * 100).toFixed(4).replace(".", ",")).join(";") + "\n";
+  baixar(`grande-aposta-${S.ed}-comparador.csv`, URL.createObjectURL(new Blob(["﻿" + txt], { type: "text/csv" })));
+}
+
+// ------------------------------------------------------------------ início
+fetch("dados/dados.json").then(r => r.json()).then(j => {
+  D = j; D.ativos.forEach(a => AT[a.id] = a); D.indices.forEach(x => IN[x.id] = x); D.carteiras.forEach(c => CA[c.id] = c);
+  // o bitcoin serve de índice das criptos
+  try { S.custom = JSON.parse(localStorage.getItem("ga-custom") || "[]"); } catch (e) { S.custom = []; }
+  $("#h-ativos").textContent = D.ativos.length; $("#h-carts").textContent = D.carteiras.length; $("#h-fim").textContent = br(D.fim);
+  montar();
+  if (!lerHash()) mudarEdicao(2026); else { const e = D.edicoes.find(x => x.ano === S.ed); S.ini = S.ini || e.inicio; S.fim = S.fim || e.fim; if (!S.sel.length) padraoSel(); }
+  ligar(); desenharMontar(); tudo();
+}).catch(err => { $("#app").innerHTML = `<div class="carregando">Não deu para carregar os dados (${esc(err.message)}).</div>`; });
+</script>
+</body>
+</html>

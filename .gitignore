@@ -1,0 +1,5 @@
+.venv/
+__pycache__/
+bruto/*
+!bruto/cwan_2025.csv
+!bruto/cotahist_2026_sel.csv
