@@ -6,8 +6,8 @@ Baixa de fonte pública e grava:
   dados/carteiras.csv      composição das carteiras, como no slide e como calculada
   dados/precos-diarios.csv preços diários (ajustados por proventos) de todos os ativos e índices
 
-Fontes: Yahoo Finance (ações, ETFs, cripto, índices e dólar), Banco Central (CDI, série SGS 12),
-B3 COTAHIST (QLBR11 antes de 22/06/2026) e Stock Analysis (CWAN em 2025; a ação saiu da bolsa em 2026).
+Fontes: Yahoo Finance (ações, ETFs, cripto e índices), Banco Central (CDI, série SGS 12, e dólar PTAX de venda),
+FRED (teto da meta de juros do Fed), B3 COTAHIST (QLBR11 antes de 22/06/2026) e Stock Analysis (CWAN em 2025; a ação saiu da bolsa em 2026).
 
 Uso: python3 scripts/gerar.py [--cache]   (--cache reaproveita bruto/)
 """
@@ -18,6 +18,7 @@ import sys
 import time
 import urllib.request
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 RAIZ = Path(__file__).resolve().parent.parent
 BRUTO = RAIZ / "bruto"
@@ -33,9 +34,9 @@ HOJE = dt.date.today()
 A = []
 
 
-def ativo(id_, nome, mercado, classe, tema, moeda, yahoo, slide=None, nota=None):
+def ativo(id_, nome, mercado, classe, tema, moeda, yahoo, slide=None, nota=None, saiu=False):
     A.append(dict(id=id_, nome=nome, mercado=mercado, classe=classe, tema=tema, moeda=moeda,
-                  yahoo=yahoo, slide=slide or id_, nota=nota))
+                  yahoo=yahoo, slide=slide or id_, nota=nota, saiu=saiu))
 
 
 # Brasil, ações
@@ -66,17 +67,20 @@ ativo("HODL11", "Investo bitcoin", "Brasil", "Cripto via ETF", "Bitcoin", "BRL",
 ativo("MRX", "Marex", "EUA", "Ações", "Finanças", "USD", "MRX", "MRX – Marex")
 ativo("ENVA", "Enova International", "EUA", "Ações", "Finanças", "USD", "ENVA")
 ativo("HMY", "Harmony Gold", "EUA", "Ações", "Mineração", "USD", "HMY")
-ativo("CRS", "Carpenter Technology", "EUA", "Ações", "Mineração", "USD", "CRS")
+ativo("CRS", "Carpenter Technology", "EUA", "Ações", "Mineração", "USD", "CRS", None,
+      "Está em Mineração como no slide; a Carpenter faz ligas metálicas especiais.")
 ativo("HL", "Hecla Mining", "EUA", "Ações", "Mineração", "USD", "HL")
 ativo("CWAN", "Clearwater Analytics", "EUA", "Ações", "Softwares", "USD", "CWAN", None,
-      "Fechou o capital em junho de 2026 (US$ 24,55 por ação). Preços de 2025 da Stock Analysis.")
+      "Fechou o capital em junho de 2026 (US$ 24,55 por ação). Preços de 2025 da Stock Analysis; sem preços aqui depois de 2025.",
+      saiu=True)
 ativo("FTNT", "Fortinet", "EUA", "Ações", "Softwares", "USD", "FTNT")
 ativo("GDDY", "GoDaddy", "EUA", "Ações", "Softwares", "USD", "GDDY")
 ativo("PLTR", "Palantir", "EUA", "Ações", "Softwares", "USD", "PLTR")
 ativo("ANET", "Arista Networks", "EUA", "Ações", "Softwares", "USD", "ANET")
 ativo("MU", "Micron", "EUA", "Ações", "Softwares", "USD", "MU")
 ativo("APH", "Amphenol", "EUA", "Ações", "Softwares", "USD", "APH")
-ativo("VIST", "Vista Energy", "EUA", "Ações", "Energia", "USD", "VIST", "Vist (eletricidade, Argentina)")
+ativo("VIST", "Vista Energy", "EUA", "Ações", "Energia", "USD", "VIST", "Vist (eletricidade, Argentina)",
+      "O slide põe em eletricidade; a Vista Energy é de petróleo e gás (Vaca Muerta, Argentina).")
 ativo("PSIX", "Power Solutions International", "EUA", "Ações", "Energia", "USD", "PSIX")
 ativo("GEV", "GE Vernova", "EUA", "Ações", "Energia", "USD", "GEV")
 ativo("ENLT", "Enlight Renewable Energy", "EUA", "Ações", "Energia", "USD", "ENLT")
@@ -123,8 +127,8 @@ INDICES = [
     dict(id="CDI", nome="CDI", moeda="BRL"),
     dict(id="IBOV", nome="Ibovespa", moeda="BRL", yahoo="^BVSP"),
     dict(id="SPX", nome="S&P 500", moeda="USD", yahoo="^GSPC", yahoo_tr="^SP500TR"),
-    dict(id="NDX", nome="Nasdaq 100", moeda="USD", yahoo="^NDX"),
-    dict(id="USDBRL", nome="Dólar (R$ por US$)", moeda="BRL", yahoo="BRL=X"),
+    dict(id="NDX", nome="Nasdaq 100", moeda="USD", yahoo="^NDX", fator_div="QQQ"),
+    dict(id="USDBRL", nome="Dólar (R$ por US$, PTAX)", moeda="BRL"),
 ]
 
 
@@ -188,7 +192,7 @@ CARTEIRAS = [
 
 EDICOES = [
     dict(ano=2025, inicio="2025-01-20", fim="2025-12-31", rotulo="20/01/2025 a 31/12/2025"),
-    dict(ano=2026, inicio="2026-01-20", fim=None, rotulo="20/01/2026 até hoje"),
+    dict(ano=2026, inicio="2026-01-20", fim=None, rotulo=None),
 ]
 
 # Datas e níveis citados nos slides (para marcar nos gráficos)
@@ -233,10 +237,10 @@ TESES = [
     dict(edicao=2025, pagina=10, texto="Com os indicadores de fundamentos tão altos (P/L de 38, quase 50% acima da média), esperamos um retorno no mercado americano fraco para o ano de 2025.", medida="SPX"),
     dict(edicao=2025, pagina=12, texto="Estamos mais próximos do final de uma festa no mercado americano do que do início dela. Ao meu ver, não será em 2025 esse topo ou o início do bear market principal americano.", medida="SPX"),
     dict(edicao=2025, pagina=14, texto="O ciclo para os EUA é de alta em 2025, especialmente acelerando a partir de junho. Correções e volatilidade nos primeiros 3 meses, até meados de abril.", medida="SPX"),
-    dict(edicao=2025, pagina=17, texto="Com o nível da bolsa tão baixo e o dólar tão alto, nossa bolsa, em dólares, está ficando atraente: oportunidade de comprar boas empresas depreciadas.", medida="IBOV"),
+    dict(edicao=2025, pagina=17, texto="Com o nível da bolsa tão baixo e o dólar tão alto, nossa bolsa, em dólares, está ficando atraente: oportunidade de comprar boas empresas depreciadas.", medida="IBOV", moeda="USD"),
     dict(edicao=2025, pagina=19, texto="Criptos: não há sinais de topo maior em BTC. A partir de junho, aumento do M2 global para o universo cripto atingir um market cap em torno de US$ 9 trilhões.", medida="BTC"),
     dict(edicao=2026, pagina=4, texto="Historicamente, anos que terminam em 6 são anos de alta moderada, com retorno positivo na maioria dos anos.", medida="SPX"),
-    dict(edicao=2026, pagina=10, texto="As taxas de juros mais provavelmente permanecerão nos níveis atuais até abril ou maio. Isso retém um pouco a possível alta da bolsa.", medida="SPX"),
+    dict(edicao=2026, pagina=10, texto="As taxas de juros mais provavelmente permanecerão nos níveis atuais até abril ou maio. Isso retém um pouco a possível alta da bolsa.", medida="SPX", juros=True),
     dict(edicao=2026, pagina=17, texto="Sigo comprador em tecnologia, healthcare, consumo discricionário e energia. A eleição de midterm deve trazer volatilidade maior ao mercado.", medida="SPX"),
     dict(edicao=2026, pagina=19, texto="Ciclo de alta volatilidade, mercado lateral, com correções intensas e recuperações rápidas; recuperação e aceleração a partir de dezembro de 2026.", medida="SPX"),
     dict(edicao=2026, pagina=23, texto="Em um ano eleitoral, temos uma bolsa que costuma operar em alta, pelos fortes incentivos do governo para economia e empregos.", medida="IBOV"),
@@ -267,14 +271,14 @@ def yahoo(simbolo):
     url = (f"https://query1.finance.yahoo.com/v8/finance/chart/{urllib.request.quote(simbolo)}"
            f"?period1={p1}&period2={p2}&interval=1d&events=div,splits")
     r = json.loads(baixar(f"yahoo_{simbolo.replace('^', '_').replace('=', '_')}.json", url))["chart"]["result"][0]
-    off = r["meta"]["gmtoffset"]
+    fuso = ZoneInfo(r["meta"].get("exchangeTimezoneName") or "UTC")  # fuso de cada data (horário de verão incluído)
     q = r["indicators"]["quote"][0]["close"]
     adj = r["indicators"].get("adjclose", [{}])[0].get("adjclose") or q
     out = {}
     for t, c, a in zip(r["timestamp"], q, adj):
         if c is None:
             continue
-        d = dt.datetime.fromtimestamp(t + off, dt.timezone.utc).date()
+        d = dt.datetime.fromtimestamp(t, fuso).date()
         out[d] = (c, a if a is not None else c)
     return out
 
@@ -283,6 +287,33 @@ def cdi():
     url = ("https://api.bcb.gov.br/dados/serie/bcdata.sgs.12/dados?formato=json"
            f"&dataInicial=01/12/2024&dataFinal={HOJE.strftime('%d/%m/%Y')}")
     return {dt.datetime.strptime(x["data"], "%d/%m/%Y").date(): float(x["valor"]) for x in json.loads(baixar("cdi.json", url))}
+
+
+def ptax():
+    """Dólar PTAX de venda (Banco Central, API Olinda): {data: cotação}."""
+    url = ("https://olinda.bcb.gov.br/olinda/servico/PTAX/versao/v1/odata/CotacaoDolarPeriodo("
+           "dataInicial=@dataInicial,dataFinalCotacao=@dataFinalCotacao)?@dataInicial='12-01-2024'"
+           f"&@dataFinalCotacao='{HOJE.strftime('%m-%d-%Y')}'&$format=json&$select=cotacaoVenda,dataHoraCotacao")
+    v = json.loads(baixar("ptax.json", url))["value"]
+    return {dt.date.fromisoformat(x["dataHoraCotacao"][:10]): float(x["cotacaoVenda"]) for x in v}
+
+
+def juros_fed():
+    """Teto da meta de juros do Fed (FRED DFEDTARU): lista de (data, taxa) quando muda."""
+    try:
+        txt = baixar("fed.csv", "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DFEDTARU&cosd=2024-12-01").decode()
+    except SystemExit:  # o FRED recusa alguns clientes; usa a cópia guardada em bruto/
+        print("  fed.csv: usando a cópia em bruto/", file=sys.stderr)
+        txt = (BRUTO / "fed.csv").read_text()
+    out, ult = [], None
+    for linha in txt.strip().splitlines()[1:]:
+        d, v = linha.split(",")
+        if v in ("", "."):
+            continue
+        if float(v) != ult:
+            out.append((d, float(v)))
+            ult = float(v)
+    return out
 
 
 def csv_local(nome, filtro=None):
@@ -344,10 +375,16 @@ def main():
     for ind in INDICES:
         if ind["id"] == "CDI":
             continue
+        if ind["id"] == "USDBRL":
+            precos["USDBRL"] = {d: (c, c) for d, c in ptax().items()}
+            continue
         precos[ind["id"]] = yahoo(ind["yahoo"])
         if ind.get("yahoo_tr"):
             tr = yahoo(ind["yahoo_tr"])
             precos[ind["id"]] = {d: (c, tr.get(d, (None, None))[0]) for d, (c, _) in precos[ind["id"]].items()}
+        if ind.get("fator_div"):  # com proventos: preço do índice × fator de dividendos do ETF que o replica
+            etf = yahoo(ind["fator_div"])
+            precos[ind["id"]] = {d: (c, c * etf[d][1] / etf[d][0] if d in etf else None) for d, (c, _) in precos[ind["id"]].items()}
     taxas = cdi()
 
     # Última data: o último pregão da B3 e de Nova York que já tenha fechado nos dois mercados
@@ -372,11 +409,17 @@ def main():
         t = alinhar({d: x[1] for d, x in s.items() if x[1] is not None}, datas)
         series[k] = dict(p=[r5(x) for x in p], t=[r5(x) for x in t])
     series["CDI"] = dict(p=[r5(x) for x in cdi_idx], t=[r5(x) for x in cdi_idx])
+    # Ativo que saiu da bolsa (CWAN): sem preço depois do último pregão, em vez de repetir o último
+    for a in A:
+        if a.get("saiu"):
+            for m in ("p", "t"):
+                series[a["id"]][m] = [None if d > ultimo[a["id"]] else v for d, v in zip(datas, series[a["id"]][m])]
 
     edicoes = []
     for e in EDICOES:
         e = dict(e)
         e["fim"] = e["fim"] or fim.isoformat()
+        e["rotulo"] = e["rotulo"] or f"{dt.date.fromisoformat(e['inicio']):%d/%m/%Y} a {fim:%d/%m/%Y} (último pregão disponível)"
         edicoes.append(e)
         e["ativos"] = sorted({i["ativo"] for c in CARTEIRAS if c["edicao"] == e["ano"] for i in c["itens"]})
 
@@ -387,7 +430,7 @@ def main():
         gerado=dt.datetime.now().strftime("%Y-%m-%d %H:%M"),
         fim=fim.isoformat(),
         datas=[d.isoformat() for d in datas],
-        ativos=A, indices=INDICES, carteiras=CARTEIRAS, edicoes=edicoes, calls=CALLS, teses=TESES,
+        ativos=A, indices=INDICES, carteiras=CARTEIRAS, edicoes=edicoes, calls=CALLS, teses=TESES, fed=juros_fed(),
         series=series,
     )
     (DADOS / "dados.json").write_text(json.dumps(saida, ensure_ascii=False, separators=(",", ":")))

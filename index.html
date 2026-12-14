@@ -193,16 +193,16 @@
   <div class="wrap">
     <h3 class="tit">Notas e fontes</h3>
     <ul>
-      <li><b>Período padrão.</b> 2025: de 20/01/2025 a 31/12/2025. 2026: de 20/01/2026 até o último pregão disponível. A base é o fechamento do dia de início ou, se não houve pregão (20/01/2025 foi feriado nos EUA), o último fechamento antes dele. Dá para mudar início e fim no topo.</li>
-      <li><b>Retorno.</b> "Com proventos" usa o fechamento ajustado por dividendos e desdobramentos (retorno total); "só preço" usa o fechamento ajustado só por desdobramentos. Ibovespa já é índice de retorno total; no S&amp;P 500, "com proventos" usa o S&amp;P 500 Total Return.</li>
+      <li><b>Período padrão.</b> 2025: de 20/01/2025 a 31/12/2025. 2026: de 20/01/2026 até o último pregão disponível. A base é o fechamento do dia de início ou, se não houve pregão (20/01/2025 foi feriado nos EUA), o último fechamento antes dele. Dá para mudar início e fim no topo. O CDI rende de fechamento a fechamento: a taxa do último dia do período ainda não entra (com ela, 2025 daria 13,70% em vez de 13,64%).</li>
+      <li><b>Retorno.</b> "Com proventos" usa o fechamento ajustado por dividendos e desdobramentos (retorno total); "só preço" usa o fechamento ajustado só por desdobramentos. Ibovespa já é índice de retorno total; no S&amp;P 500, "com proventos" usa o S&amp;P 500 Total Return; no Nasdaq 100, o índice de preço com os dividendos do QQQ.</li>
       <li><b>Carteiras.</b> Compra no início e segura até o fim, sem rebalancear, com os pesos do slide. Quando o slide dá peso a um setor com várias empresas, o peso é dividido igualmente entre elas. Quando os pesos não somam 100%, a conta redistribui na proporção; a opção em cada carteira deixa a sobra no CDI (carteiras em R$) ou em T-bills via BOXX (carteiras em US$). Cada caso está anotado no cartão da carteira.</li>
-      <li><b>Moeda.</b> "Original": ações e ETFs brasileiros em reais; americanos e criptos em dólares. "Tudo em R$" converte os ativos em dólar pela cotação do dia (Yahoo, BRL=X); "Tudo em US$" faz o contrário. CDI e Ibovespa também são convertidos.</li>
-      <li><b>Comparação com índice</b> na tabela de ativos: ativos do Brasil contra o Ibovespa, dos EUA contra o S&amp;P 500 e criptos contra o bitcoin, na mesma moeda e modo.</li>
-      <li><b>Casos especiais.</b> EMBR3 (slide de 2025) virou EMBJ3; é a mesma ação. "Divd11" é o DIVD11 (It Now IDIV); "Wrdl11" é o WRLD11; "Hold11" é o HODL11. A Clearwater (CWAN) fechou o capital em junho de 2026; os preços de 2025 vêm da Stock Analysis. O QLBR11 só aparece no Yahoo a partir de 22/06/2026; antes disso, os fechamentos vêm do arquivo COTAHIST da B3 (os dois batem nos dias em comum). Alguns ETFs brasileiros da Investo (HODL11, LFTB11, GLDX11, NTNS11) e a OBTC3 só têm preços a partir de 2025 ou dezembro de 2025, o que não afeta a edição 2026.</li>
-      <li><b>Fontes.</b> Yahoo Finance (ações, ETFs, criptos, índices e dólar), Banco Central do Brasil (CDI, série SGS 12), B3 (COTAHIST) e Stock Analysis (CWAN). Proventos de ações brasileiras como registrados no Yahoo. Os slides citados são as apresentações A Grande Aposta 2025 (22 páginas) e 2026 (30 páginas).</li>
+      <li><b>Moeda.</b> "Original": ações e ETFs brasileiros em reais; americanos e criptos em dólares. "Tudo em R$" converte os ativos em dólar pelo dólar PTAX de venda do dia (Banco Central); "Tudo em US$" faz o contrário. CDI e Ibovespa também são convertidos.</li>
+      <li><b>Comparação com índice</b> na tabela de ativos: ativos do Brasil contra o Ibovespa, dos EUA contra o S&amp;P 500 e criptos contra o bitcoin, na mesma moeda e modo. Exceções: renda fixa brasileira (LFTB11, NTNS11) contra o CDI, ETFs de bitcoin (HODL11, BITO) contra o bitcoin e ETFs de ouro (GLDX11) contra o GLD. Nos cartões das carteiras, CDI, Ibovespa e S&amp;P 500 ficam na moeda da carteira.</li>
+      <li><b>Casos especiais.</b> EMBR3 (slide de 2025) virou EMBJ3; é a mesma ação. "Divd11" é o DIVD11 (It Now IDIV); "Wrdl11" é o WRLD11; "Hold11" é o HODL11. A Clearwater (CWAN) fechou o capital em junho de 2026; os preços de 2025 vêm da Stock Analysis, e a página não mostra preço dela depois de 2025. O QLBR11 só aparece no Yahoo a partir de 22/06/2026; antes disso, os fechamentos vêm do arquivo COTAHIST da B3 (os dois batem nos dias em comum). Alguns ETFs brasileiros da Investo (HODL11, LFTB11, GLDX11, NTNS11) e a OBTC3 só têm preços no Yahoo a partir de 2025 ou dezembro de 2025 (o HODL11, por exemplo, negocia na B3 desde 31/01/2025), o que não afeta a edição 2026. Onde o slide classifica um ativo de um jeito estranho (Vista Energy em eletricidade, Carpenter em mineração), a página mantém o slide e anota.</li>
+      <li><b>Fontes.</b> Yahoo Finance (ações, ETFs, criptos e índices), Banco Central do Brasil (CDI, série SGS 12, e dólar PTAX), FRED (juros do Fed), B3 (COTAHIST) e Stock Analysis (CWAN). Proventos de ações brasileiras como registrados no Yahoo. Os slides citados são as apresentações A Grande Aposta 2025 (22 páginas) e 2026 (30 páginas).</li>
       <li><b>Downloads.</b> <a href="dados/ativos.csv">ativos.csv</a> (retorno de cada ativo por edição), <a href="dados/carteiras.csv">carteiras.csv</a> (composição, como no slide e como calculada), <a href="dados/precos-diarios.csv">precos-diarios.csv</a> (preços ajustados de todos os ativos e índices, dia a dia) e <a href="dados/dados.json">dados.json</a> (tudo o que a página usa). O botão "CSV" do comparador baixa exatamente o que está no gráfico.</li>
     </ul>
-    <p>Material de consulta interna para a próxima campanha. Rentabilidade passada não garante rentabilidade futura.</p>
+    <p>Material de consulta, feito com dados públicos. Não é recomendação de investimento. Rentabilidade passada não garante rentabilidade futura.</p>
   </div>
 </footer>
 
@@ -429,7 +429,7 @@ function desenharPlacar() {
     ["CDI", fmtPct(bm("CDI")), `${alvoDe("BRL") === "USD" ? "em US$" : "em R$"}`, cls(bm("CDI"))],
     ["Ibovespa", fmtPct(bm("IBOV")), alvoDe("BRL") === "USD" ? "em US$" : "em R$", cls(bm("IBOV"))],
     ["S&P 500", fmtPct(bm("SPX")), (alvoDe("USD") === "BRL" ? "em R$" : "em US$") + (S.modo === "t" ? ", com dividendos" : ""), cls(bm("SPX"))],
-    ["Melhor carteira", fmtPct(melhorCart?.r), esc(melhorCart?.nome || ""), cls(melhorCart?.r)],
+    ["Melhor carteira", fmtPct(melhorCart?.r), esc(melhorCart?.nome || "") + (melhorCart ? " · em " + (info(melhorCart.id).alvo === "USD" ? "US$" : "R$") : ""), cls(melhorCart?.r)],
     ["Maior alta", ok[0] ? fmtPct(ok[0].ret) : "—", ok[0] ? ok[0].id + " · " + esc(ok[0].nome) : "", "pos"],
     ["Maior queda", ok.length ? fmtPct(ok[ok.length - 1].ret) : "—", ok.length ? ok[ok.length - 1].id + " · " + esc(ok[ok.length - 1].nome) : "", "neg"],
     ["Ativos no positivo", `${pos} de ${ok.length}`, `${Math.round(pos / ok.length * 100)}% dos ativos citados`, ""],
@@ -470,10 +470,11 @@ function listarOpcoes() {
 // ------------------------------------------------------------------ carteiras
 function desenharCarteiras() {
   const cs = D.carteiras.filter(c => c.edicao === S.ed);
-  const bms = { CDI: stats(info("i:CDI").s).ret, IBOV: stats(info("i:IBOV").s).ret, SPX: stats(info("i:SPX").s).ret };
   $("#l-carts").innerHTML = cs.map(c => {
     const alvo = alvoDe(c.moeda); const pw = pesosCarteira(c);
     const r = serieCarteira(pw.itens, alvo); const st = stats(r.s);
+    const bms = { CDI: stats(serieSimples("CDI", alvo)).ret, IBOV: stats(serieSimples("IBOV", alvo)).ret, SPX: stats(serieSimples("SPX", alvo)).ret };
+    const outra = alvo === "USD" ? "BRL" : "USD"; const stO = stats(serieCarteira(pw.itens, outra).s);
     const val = r.partes.filter(p => p.s[0] != null); const pv = val.reduce((a, p) => a + p.peso, 0);
     const linhas = r.partes.map(p => { const ra = p.s[0] == null ? null : [...p.s].reverse().find(v => v != null) - 1; return { ...p, ra, contrib: ra == null ? null : p.peso / pv * ra }; });
     const maxAbs = Math.max(...linhas.map(l => Math.abs(l.contrib || 0)), 1e-9);
@@ -482,7 +483,8 @@ function desenharCarteiras() {
     return `<div class="card cart">
       <div class="topo"><div><h3 class="tit">${esc(c.nome)}</h3><div class="slide">Slide: "${esc(c.slide)}" · p. ${c.pagina} do PDF · em ${alvo === "USD" ? "US$" : "R$"}</div></div>
       <div class="ret ${cls(st.ret)}">${fmtPct(st.ret)}</div></div>
-      <div class="vs"><span class="tag">vs CDI <b class="${cls(st.ret - bms.CDI)}">${fmtPP(st.ret - bms.CDI)}</b></span><span class="tag">vs Ibovespa <b class="${cls(st.ret - bms.IBOV)}">${fmtPP(st.ret - bms.IBOV)}</b></span><span class="tag">vs S&amp;P 500 <b class="${cls(st.ret - bms.SPX)}">${fmtPP(st.ret - bms.SPX)}</b></span><span class="tag">pico <b>${fmtPct(st.max)}</b> em ${brc(st.dmax)}</span><span class="tag">vale <b>${fmtPct(st.min)}</b> em ${brc(st.dmin)}</span></div>
+      <div class="vs"><span class="tag">vs CDI <b class="${cls(st.ret - bms.CDI)}">${fmtPP(st.ret - bms.CDI)}</b></span><span class="tag">vs Ibovespa <b class="${cls(st.ret - bms.IBOV)}">${fmtPP(st.ret - bms.IBOV)}</b></span><span class="tag">vs S&amp;P 500 <b class="${cls(st.ret - bms.SPX)}">${fmtPP(st.ret - bms.SPX)}</b></span><span class="tag">pico <b>${fmtPct(st.max)}</b> em ${brc(st.dmax)}</span><span class="tag">vale <b>${fmtPct(st.min)}</b> em ${brc(st.dmin)}</span><span class="tag">em ${outra === "BRL" ? "R$" : "US$"} <b class="${cls(stO.ret)}">${fmtPct(stO.ret)}</b></span></div>
+      <div class="pequeno" style="margin:-4px 0 8px">Comparações com CDI, Ibovespa e S&amp;P 500 feitas em ${alvo === "USD" ? "US$" : "R$"}, com os índices convertidos pelo dólar PTAX.</div>
       <table class="comp-tab"><tr><th>Ativo</th><th>No slide</th><th>Peso usado</th><th>Retorno</th><th>Contribuição</th><th></th></tr>
       ${linhas.map(l => `<tr><td><b>${l.ativo}</b> <small class="pequeno">${esc(AT[l.ativo]?.nome || (l.ativo === "CDI" ? "sobra no CDI" : ""))}</small></td><td>${esc(l.origem === "sobra" ? "sobra" : l.origem.replace(/ do setor, dividido igualmente/, " ÷ setor"))}</td><td>${fmtNum(l.peso / pv * 100, 1)}%</td><td class="${cls(l.ra)}">${fmtPct(l.ra)}</td><td class="${cls(l.contrib)}">${fmtPP(l.contrib)}</td><td style="width:70px"><span class="barrinha" style="width:${Math.round(Math.abs(l.contrib || 0) / maxAbs * 60)}px;background:${(l.contrib || 0) >= 0 ? "#38d860" : "#ff5a5a"}"></span></td></tr>`).join("")}
       </table>
@@ -495,10 +497,17 @@ function desenharCarteiras() {
 
 // ------------------------------------------------------------------ ativos
 const BM_MERC = { Brasil: "IBOV", EUA: "SPX", Cripto: "BTC" };
+const BM_NOME = { IBOV: "Ibov", SPX: "S&P", BTC: "BTC", CDI: "CDI", GLD: "ouro" };
+function bmDe(a) { // índice de comparação: renda fixa brasileira contra o CDI, ETF de bitcoin contra o BTC, ouro contra o GLD
+  if (a.mercado === "Brasil" && a.classe === "Renda fixa") return "CDI";
+  if (a.classe === "Cripto via ETF") return "BTC";
+  if (a.classe === "Ouro e commodities" && a.id !== "GLD") return "GLD";
+  return BM_MERC[a.mercado];
+}
 function linhasAtivos(ids) {
   return ids.map(k => {
     const a = AT[k]; const alvo = alvoDe(a.moeda); const s = serieSimples(k, alvo); const st = stats(s);
-    const bmk = BM_MERC[a.mercado]; const bs = bmk === "BTC" ? serieSimples("BTC", alvo) : serieSimples(bmk, alvo); const bret = stats(bs).ret;
+    const bmk = bmDe(a); const bret = stats(serieSimples(bmk, alvo)).ret;
     const carts = D.carteiras.filter(c => c.edicao === S.ed && c.itens.some(i => i.ativo === k));
     return { ...a, alvo, ...st, vs: st.ret == null ? null : st.ret - bret, bmk, carts };
   });
@@ -519,7 +528,7 @@ function desenharAtivos() {
       <td class="l">${esc(r.classe)} <small>· ${esc(r.tema)}</small></td>
       <td class="l"><small>${r.carts.map(c => { const it = c.itens.find(i => i.ativo === r.id); return esc(c.nome) + " (" + esc(it.origem.replace(/ do setor, dividido igualmente/, " no setor")) + ")"; }).join("<br>")}</small></td>
       <td class="${cls(r.ret)}"><b>${fmtPct(r.ret)}</b></td>
-      <td class="${cls(r.vs)}">${fmtPP(r.vs)} <small>${r.bmk === "IBOV" ? "Ibov" : r.bmk === "SPX" ? "S&P" : "BTC"}</small></td>
+      <td class="${cls(r.vs)}">${fmtPP(r.vs)} <small>${BM_NOME[r.bmk]}</small></td>
       <td>${fmtPct(r.max)} <small>${brc(r.dmax)}</small></td><td>${fmtPct(r.min)} <small>${brc(r.dmin)}</small></td><td>${fmtPct(r.dd)}</td></tr>`).join("") + `</tbody>`;
   // ranking
   const rk = rows.filter(r => r.ret != null).sort((a, b) => b.ret - a.ret);
@@ -606,9 +615,18 @@ function desenharTeses() {
   const ts = D.teses.filter(t => t.edicao === S.ed);
   const desc = { SPX: "S&P 500", IBOV: "Ibovespa", BTC: "Bitcoin" };
   $("#l-teses").innerHTML = ts.map(t => {
-    const id = t.medida === "BTC" ? "a:BTC" : "i:" + t.medida; const x = info(id); const st = stats(x.s);
-    return `<div class="tese"><blockquote>"${esc(t.texto)}"</blockquote><div class="m">p. ${t.pagina} do PDF · ${desc[t.medida]} de ${brc(D.datas[janela()[0]])} a ${brc(D.datas[janela()[1]])}: <b class="${cls(st.ret)}">${fmtPct(st.ret)}</b> (${x.alvo === "USD" ? "US$" : "R$"}) · pico ${fmtPct(st.max)} em ${brc(st.dmax)} · vale ${fmtPct(st.min)} em ${brc(st.dmin)}</div></div>`;
+    const k = t.medida; const alvo = t.moeda || alvoDe(k === "BTC" ? "USD" : IN[k].moeda); const s = serieSimples(k, alvo); const st = stats(s);
+    const linha = `${desc[k]} de ${brc(D.datas[janela()[0]])} a ${brc(D.datas[janela()[1]])}: <b class="${cls(st.ret)}">${fmtPct(st.ret)}</b> (${alvo === "USD" ? "US$" : "R$"}) · pico ${fmtPct(st.max)} em ${brc(st.dmax)} · vale ${fmtPct(st.min)} em ${brc(st.dmin)}`;
+    return `<div class="tese"><blockquote>"${esc(t.texto)}"</blockquote>${t.juros ? `<div class="m">p. ${t.pagina} do PDF · ${juros(t.edicao)}</div>` : ""}<div class="m">${t.juros ? "" : `p. ${t.pagina} do PDF · `}${linha}</div></div>`;
   }).join("");
+}
+
+function juros(ano) { // teto da meta do Fed no início do ano e cada mudança até o fim dos dados
+  const f = D.fed || []; const ini = `${ano}-01-01`; const fmt = v => fmtNum(v, 2) + "%";
+  const antes = f.filter(x => x[0] < ini).pop(); const muda = f.filter(x => x[0] >= ini && x[0] <= D.fim);
+  let ant = antes ? antes[1] : null;
+  const partes = muda.map(x => { const t = `${ant != null && x[1] < ant ? "corte" : "alta"} para <b>${fmt(x[1])}</b> em ${br(x[0])}`; ant = x[1]; return t; });
+  return `Juros do Fed (teto da meta): ${antes ? fmt(antes[1]) : "—"} no início de ${ano}` + (partes.length ? "; " + partes.join(", ") : "; sem mudança no período") + " (FRED)";
 }
 
 // ------------------------------------------------------------------ monte a sua
