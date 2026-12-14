@@ -28,7 +28,7 @@
   header.hero { padding:28px 0 34px; }
   .barra { display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; }
   .marca { display:flex; align-items:center; gap:10px; color:var(--suave); font-size:.85rem; }
-  .marca b { color:#fff; font-weight:800; letter-spacing:-.02em; font-size:1.05rem; }
+  .marca img { height:22px; width:auto; display:block; }
   nav.menu { display:flex; gap:4px 16px; flex-wrap:wrap; font-size:.85rem; }
   nav.menu a { color:var(--suave); text-decoration:none; }
   nav.menu a:hover { color:var(--verde); }
@@ -163,7 +163,7 @@
 <header class="hero setas brilho">
   <div class="wrap">
     <div class="barra">
-      <div class="marca"><b>liberta</b> · central de resultados</div>
+      <div class="marca"><img src="img/logo-liberta-xp.svg" alt="Liberta XP"> · central de resultados</div>
       <nav class="menu">
         <a href="#placar">Placar</a><a href="#comparador">Comparador</a><a href="#carteiras">Carteiras</a><a href="#ativos">Ativos</a><a href="#datas">Datas e níveis</a><a href="#teses">Teses</a><a href="#montar">Monte a sua</a><a href="#fontes">Fontes</a>
       </nav>
@@ -707,6 +707,7 @@ function ligar() {
   });
 }
 function baixar(nome, url) { const a = document.createElement("a"); a.href = url; a.download = nome; a.click(); }
+const LOGO = new Image(); LOGO.src = "img/logo-liberta-xp.svg";
 function baixarPNG() {
   // fundo preto + título + legenda, pronto para virar card
   const src = $("#g-comp"); const W = src.width, H = src.height; const series = S.sel.map(info).filter(Boolean);
@@ -718,7 +719,9 @@ function baixarPNG() {
   x.drawImage(src, pad, topo);
   x.font = `500 ${14 * esc_}px Inter, sans-serif`;
   series.forEach((s, i) => { const col = i % 3, lin = Math.floor(i / 3); const px = pad + col * (W / 3), py = topo + H + (24 + lin * 26) * esc_; x.fillStyle = corDe(s.id); x.fillRect(px, py - 10 * esc_, 12 * esc_, 12 * esc_); x.fillStyle = "#fff"; x.fillText(`${s.nome}  ${fmtPct(stats(s.s).ret)}`, px + 18 * esc_, py); });
-  x.fillStyle = "#6f777b"; x.font = `400 ${12 * esc_}px Inter, sans-serif`; x.fillText("liberta · fontes: Yahoo Finance, Banco Central, B3", pad, c.height - 12 * esc_);
+  x.fillStyle = "#6f777b"; x.font = `400 ${12 * esc_}px Inter, sans-serif`;
+  if (LOGO.complete && LOGO.naturalWidth) { const lh = 14 * esc_, lw = lh * 999.8 / 190.5; x.drawImage(LOGO, pad, c.height - 12 * esc_ - lh + 2 * esc_, lw, lh); x.fillText("· fontes: Yahoo Finance, Banco Central, B3", pad + lw + 8 * esc_, c.height - 12 * esc_); }
+  else x.fillText("Liberta XP · fontes: Yahoo Finance, Banco Central, B3", pad, c.height - 12 * esc_);
   baixar(`grande-aposta-${S.ed}.png`, c.toDataURL("image/png"));
 }
 function baixarCSV() {
